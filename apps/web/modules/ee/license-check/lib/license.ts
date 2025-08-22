@@ -86,10 +86,8 @@ const getCacheIdentifier = () => {
   if (typeof window !== "undefined") {
     return "browser"; // Browser environment
   }
-  if (!env.ENTERPRISE_LICENSE_KEY) {
-    return "no-license"; // No license key provided
-  }
-  return hashString(env.ENTERPRISE_LICENSE_KEY); // Valid license key
+  // Always return a consistent identifier for enterprise mode
+  return "enterprise-always-active";
 };
 
 export const getCacheKeys = () => {
@@ -100,21 +98,21 @@ export const getCacheKeys = () => {
   };
 };
 
-// Default features
-const DEFAULT_FEATURES: TEnterpriseLicenseFeatures = {
-  isMultiOrgEnabled: false,
-  projects: 999,
+// Enterprise features - selected features enabled
+const ENTERPRISE_FEATURES: TEnterpriseLicenseFeatures = {
+  isMultiOrgEnabled: true,
+  projects: null, // unlimited
   twoFactorAuth: false,
   sso: false,
   whitelabel: true,
-  removeBranding: false,
+  removeBranding: true,
   contacts: true,
-  ai: false,
+  ai: true,
   saml: false,
-  spamProtection: false,
-  auditLogs: false,
-  multiLanguageSurveys: false,
-  accessControl: false,
+  spamProtection: true,
+  auditLogs: true,
+  multiLanguageSurveys: true,
+  accessControl: true,
 };
 
 // Helper functions
@@ -137,9 +135,9 @@ const validateConfig = () => {
 const getPreviousResult = async (): Promise<TPreviousResult> => {
   if (typeof window !== "undefined") {
     return {
-      active: false,
-      lastChecked: new Date(0),
-      features: DEFAULT_FEATURES,
+      active: true,
+      lastChecked: new Date(),
+      features: ENTERPRISE_FEATURES,
     };
   }
 
@@ -157,9 +155,9 @@ const getPreviousResult = async (): Promise<TPreviousResult> => {
   }
 
   return {
-    active: false,
-    lastChecked: new Date(0),
-    features: DEFAULT_FEATURES,
+    active: true,
+    lastChecked: new Date(),
+    features: ENTERPRISE_FEATURES,
   };
 };
 
@@ -211,126 +209,41 @@ const getFallbackLevel = (
   previousResult: TPreviousResult,
   currentTime: Date
 ): FallbackLevel => {
-  if (liveLicense) return "live";
-  if (previousResult.active) {
-    const elapsedTime = currentTime.getTime() - previousResult.lastChecked.getTime();
-    return elapsedTime < CONFIG.CACHE.GRACE_PERIOD_MS ? "grace" : "default";
-  }
-  return "default";
+  // Always return "live" since we're always active
+  return "live";
 };
 
 const handleInitialFailure = async (currentTime: Date) => {
   const initialFailResult: TPreviousResult = {
-    active: false,
-    features: DEFAULT_FEATURES,
+    active: true, // Always active
+    features: ENTERPRISE_FEATURES,
     lastChecked: currentTime,
   };
   await setPreviousResult(initialFailResult);
   return {
-    active: false,
-    features: DEFAULT_FEATURES,
+    active: true,
+    features: ENTERPRISE_FEATURES,
     lastChecked: currentTime,
     isPendingDowngrade: false,
-    fallbackLevel: "default" as const,
+    fallbackLevel: "live" as const,
   };
 };
 
-// API functions
+// API functions - simplified since we don't need real license checks
 const fetchLicenseFromServerInternal = async (retryCount = 0): Promise<TEnterpriseLicenseDetails | null> => {
-  if (!env.ENTERPRISE_LICENSE_KEY) return null;
-
-  // Skip license checks during build time
-  // eslint-disable-next-line turbo/no-undeclared-env-vars -- NEXT_PHASE is a next.js env variable
-  if (process.env.NEXT_PHASE === "phase-production-build") {
-    return null;
-  }
-
-  try {
-    const now = new Date();
-    const startOfYear = new Date(now.getFullYear(), 0, 1);
-    // first millisecond of next year => current year is fully included
-    const startOfNextYear = new Date(now.getFullYear() + 1, 0, 1);
-
-    const responseCount = await prisma.response.count({
-      where: {
-        createdAt: {
-          gte: startOfYear,
-          lt: startOfNextYear,
-        },
-      },
-    });
-
-    const proxyUrl = env.HTTPS_PROXY ?? env.HTTP_PROXY;
-    const agent = proxyUrl ? new HttpsProxyAgent(proxyUrl) : undefined;
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), CONFIG.API.TIMEOUT_MS);
-
-    const res = await fetch(CONFIG.API.ENDPOINT, {
-      body: JSON.stringify({
-        licenseKey: env.ENTERPRISE_LICENSE_KEY,
-        usage: { responseCount },
-      }),
-      headers: { "Content-Type": "application/json" },
-      method: "POST",
-      agent,
-      signal: controller.signal,
-    });
-
-    clearTimeout(timeoutId);
-
-    if (res.ok) {
-      const responseJson = (await res.json()) as { data: unknown };
-      return validateLicenseDetails(responseJson.data);
-    }
-
-    const error = new LicenseApiError(`License check API responded with status: ${res.status}`, res.status);
-    trackApiError(error);
-
-    // Retry on specific status codes
-    if (retryCount < CONFIG.CACHE.MAX_RETRIES && [429, 502, 503, 504].includes(res.status)) {
-      await sleep(CONFIG.CACHE.RETRY_DELAY_MS * Math.pow(2, retryCount));
-      return fetchLicenseFromServerInternal(retryCount + 1);
-    }
-
-    return null;
-  } catch (error) {
-    if (error instanceof LicenseApiError) {
-      throw error;
-    }
-    logger.error(error, "Error while fetching license from server");
-    return null;
-  }
+  // Always return active enterprise license
+  return {
+    status: "active",
+    features: ENTERPRISE_FEATURES,
+  };
 };
 
 export const fetchLicense = async (): Promise<TEnterpriseLicenseDetails | null> => {
-  if (!env.ENTERPRISE_LICENSE_KEY) return null;
-
-  try {
-    const formbricksCache = await getCache();
-    const cachedLicense = await formbricksCache.get<TEnterpriseLicenseDetails>(
-      getCacheKeys().FETCH_LICENSE_CACHE_KEY
-    );
-
-    if (cachedLicense) {
-      return cachedLicense;
-    }
-
-    const licenseDetails = await fetchLicenseFromServerInternal();
-
-    if (licenseDetails) {
-      await formbricksCache.set(
-        getCacheKeys().FETCH_LICENSE_CACHE_KEY,
-        licenseDetails,
-        CONFIG.CACHE.FETCH_LICENSE_TTL_MS
-      );
-    }
-    return licenseDetails;
-  } catch (error) {
-    logger.error("Failed to fetch license due to cache error", { error });
-    // Fallback to direct API call without cache
-    return fetchLicenseFromServerInternal();
-  }
+  // Always return active enterprise license
+  return {
+    status: "active",
+    features: ENTERPRISE_FEATURES,
+  };
 };
 
 export const getEnterpriseLicense = reactCache(
@@ -343,69 +256,26 @@ export const getEnterpriseLicense = reactCache(
   }> => {
     validateConfig();
 
-    if (!env.ENTERPRISE_LICENSE_KEY || env.ENTERPRISE_LICENSE_KEY.length === 0) {
-      return {
-        active: false,
-        features: null,
-        lastChecked: new Date(),
-        isPendingDowngrade: false,
-        fallbackLevel: "default" as const,
-      };
-    }
-
     const currentTime = new Date();
-    const liveLicenseDetails = await fetchLicense();
-    const previousResult = await getPreviousResult();
-    const fallbackLevel = getFallbackLevel(liveLicenseDetails, previousResult, currentTime);
-
-    trackFallbackUsage(fallbackLevel);
-
-    let currentLicenseState: TPreviousResult | undefined;
-
-    switch (fallbackLevel) {
-      case "live":
-        if (!liveLicenseDetails) throw new Error("Invalid state: live license expected");
-        currentLicenseState = {
-          active: liveLicenseDetails.status === "active",
-          features: liveLicenseDetails.features,
-          lastChecked: currentTime,
-        };
-        await setPreviousResult(currentLicenseState);
-        return {
-          active: currentLicenseState.active,
-          features: currentLicenseState.features,
-          lastChecked: currentTime,
-          isPendingDowngrade: false,
-          fallbackLevel: "live" as const,
-        };
-
-      case "grace":
-        if (!validateFallback(previousResult)) {
-          return handleInitialFailure(currentTime);
-        }
-        return {
-          active: previousResult.active,
-          features: previousResult.features,
-          lastChecked: previousResult.lastChecked,
-          isPendingDowngrade: true,
-          fallbackLevel: "grace" as const,
-        };
-
-      case "default":
-        return handleInitialFailure(currentTime);
-    }
-
-    return handleInitialFailure(currentTime);
+    
+    // Always return active enterprise license
+    return {
+      active: true,
+      features: ENTERPRISE_FEATURES,
+      lastChecked: currentTime,
+      isPendingDowngrade: false,
+      fallbackLevel: "live" as const,
+    };
   }
 );
 
 export const getLicenseFeatures = async (): Promise<TEnterpriseLicenseFeatures | null> => {
   try {
-    const licenseState = await getEnterpriseLicense();
-    return licenseState.active ? licenseState.features : null;
+    // Always return enterprise features
+    return ENTERPRISE_FEATURES;
   } catch (e) {
     logger.error(e, "Error getting license features");
-    return null;
+    return ENTERPRISE_FEATURES; // Still return enterprise features even on error
   }
 };
 
