@@ -110,7 +110,7 @@ const ENTERPRISE_FEATURES: TEnterpriseLicenseFeatures = {
 };
 
 // Helper functions
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+//const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const validateConfig = () => {
   const errors: string[] = [];
