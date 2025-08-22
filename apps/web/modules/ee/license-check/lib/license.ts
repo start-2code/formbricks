@@ -1,17 +1,9 @@
 import "server-only";
-
-import { createCacheKey } from "@/modules/cache/lib/cacheKeys";
-import { getCache } from "@/modules/cache/lib/service";
 import {
   TEnterpriseLicenseDetails,
   TEnterpriseLicenseFeatures,
 } from "@/modules/ee/license-check/types/enterprise-license";
-import { HttpsProxyAgent } from "https-proxy-agent";
-import fetch from "node-fetch";
 import { cache as reactCache } from "react";
-import { z } from "zod";
-import { prisma } from "@formbricks/database";
-import { logger } from "@formbricks/logger";
 
 // Configuration
 const CONFIG = {
@@ -92,8 +84,8 @@ const getCacheIdentifier = () => {
 export const getCacheKeys = () => {
   const identifier = getCacheIdentifier();
   return {
-    FETCH_LICENSE_CACHE_KEY: createCacheKey.license.status(identifier),
-    PREVIOUS_RESULT_CACHE_KEY: createCacheKey.license.previous_result(identifier),
+    FETCH_LICENSE_CACHE_KEY: `license:status:${identifier}`,
+    PREVIOUS_RESULT_CACHE_KEY: `license:previous_result:${identifier}`,
   };
 };
 
