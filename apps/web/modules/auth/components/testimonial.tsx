@@ -1,8 +1,8 @@
-
-
+import CalComLogo from "@/images/cal-logo-light.svg";
+import Peer from "@/images/peer.webp";
 import { getTranslate } from "@/tolgee/server";
 import { CheckCircle2Icon } from "lucide-react";
-
+import Image from "next/image";
 
 export const Testimonial = async () => {
   const t = await getTranslate();
@@ -28,6 +28,21 @@ export const Testimonial = async () => {
           <div className="flex space-x-2">
             <CheckCircle2Icon className="text-brand-dark h-6 w-6" />
             <p className="inline text-lg text-slate-800">{t("auth.testimonial_no_credit_card_required")}</p>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-gradient-to-tr from-slate-100 to-slate-200 p-8">
+          <p className="italic text-slate-700">{t("auth.testimonial_1")}</p>
+          <div className="mt-4 flex items-center space-x-6">
+            <Image
+              src={Peer}
+              alt="Cal.com Co-Founder Peer Richelsen"
+              className="h-28 w-28 rounded-full border border-slate-200 shadow-sm"
+            />
+            <div>
+              <p className="mb-1.5 text-sm text-slate-500">Peer Richelsen, Co-Founder Cal.com</p>
+              <Image src={CalComLogo} alt="Cal.com Logo" />
+            </div>
           </div>
         </div>
       </div>
