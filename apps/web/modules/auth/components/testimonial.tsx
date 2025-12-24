@@ -1,4 +1,4 @@
-import CalComLogo from "@/images/cal-logo-light.svg";
+
 import Peer from "@/images/peer.webp";
 import { getTranslate } from "@/tolgee/server";
 import { CheckCircle2Icon } from "lucide-react";
@@ -30,8 +30,6 @@ export const Testimonial = async () => {
             <p className="inline text-lg text-slate-800">{t("auth.testimonial_no_credit_card_required")}</p>
           </div>
         </div>
-
-
       </div>
     </div>
   );
