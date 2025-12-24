@@ -31,20 +31,7 @@ export const Testimonial = async () => {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-gradient-to-tr from-slate-100 to-slate-200 p-8">
-          <p className="italic text-slate-700">{t("auth.testimonial_1")}</p>
-          <div className="mt-4 flex items-center space-x-6">
-            <Image
-              src={Peer}
-              alt="Cal.com Co-Founder Peer Richelsen"
-              className="h-28 w-28 rounded-full border border-slate-200 shadow-sm"
-            />
-            <div>
-              <p className="mb-1.5 text-sm text-slate-500">Peer Richelsen, Co-Founder Cal.com</p>
-              <Image src={CalComLogo} alt="Cal.com Logo" />
-            </div>
-          </div>
-        </div>
+
       </div>
     </div>
   );
