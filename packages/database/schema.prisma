@@ -314,7 +314,7 @@ enum displayOptions {
 }
 
 /// Represents a complete survey configuration including questions, styling, and display rules.
-/// Core model for the survey functionality in Formbricks.
+/// Core model for the survey functionality in ActiveSurveys.
 ///
 /// @property id - Unique identifier for the survey
 /// @property name - Display name of the survey
@@ -463,7 +463,7 @@ enum IntegrationType {
 }
 
 /// Represents third-party service integrations.
-/// Enables data flow between Formbricks and external services.
+/// Enables data flow between ActiveSurveys and external services.
 ///
 /// @property id - Unique identifier for the integration
 /// @property type - The service being integrated (Google Sheets, Notion, etc.)
@@ -505,7 +505,7 @@ model DataMigration {
 
 /// Represents either a production or development environment within a project.
 /// Each project has exactly two environments, serving as the main reference point
-/// for most Formbricks resources including surveys and actions.
+/// for most ActiveSurveys resources including surveys and actions.
 ///
 /// @property id - Unique identifier for the environment
 /// @property type - Either 'production' or 'development'
@@ -547,7 +547,7 @@ enum WidgetPlacement {
   center
 }
 
-/// Main grouping mechanism for resources in Formbricks.
+/// Main grouping mechanism for resources in ActiveSurveys.
 /// Each organization can have multiple projects to separate different applications or products.
 ///
 /// @property id - Unique identifier for the project
@@ -587,8 +587,8 @@ model Project {
   @@index([organizationId])
 }
 
-/// Represents the top-level organizational hierarchy in Formbricks.
-/// Self-hosting instances typically have a single organization, while Formbricks Cloud
+/// Represents the top-level organizational hierarchy in ActiveSurveys.
+/// Self-hosting instances typically have a single organization, while ActiveSurveys Cloud
 /// supports multiple organizations with multi-tenancy.
 ///
 /// @property id - Unique identifier for the organization
@@ -686,7 +686,7 @@ model Invite {
 }
 
 /// Represents enhanced API authentication keys with organization-level ownership.
-/// Used for authenticating API requests to Formbricks with more granular permissions.
+/// Used for authenticating API requests to ActiveSurveys with more granular permissions.
 ///
 /// @property id - Unique identifier for the API key
 /// @property label - Optional descriptive name for the key
@@ -753,7 +753,7 @@ enum IdentityProvider {
 /// Enables OAuth and other external authentication methods.
 ///
 /// @property id - Unique identifier for the account
-/// @property user - The Formbricks user who owns this account
+/// @property user - The ActiveSurveys user who owns this account
 /// @property provider - The authentication provider (GitHub, Google, etc.)
 /// @property providerAccountId - User ID from the provider
 /// @property access_token - OAuth access token
@@ -805,14 +805,14 @@ enum Intention {
   other
 }
 
-/// Represents a user in the Formbricks system.
+/// Represents a user in the ActiveSurveys system.
 /// Central model for user authentication and profile management.
 ///
 /// @property id - Unique identifier for the user
 /// @property name - Display name of the user
 /// @property email - User's email address
 /// @property role - User's professional role
-/// @property objective - User's main goal with Formbricks
+/// @property objective - User's main goal with ActiveSurveys
 /// @property twoFactorEnabled - Whether 2FA is active
 /// @property memberships - Organizations the user belongs to
 /// @property notificationSettings - User's notification preferences

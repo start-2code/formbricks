@@ -150,7 +150,7 @@ Persistence:
 
 ---
 
-Formbricks Documentation and Support:
+ActiveSurveys Documentation and Support:
 
 For more information, advanced configurations, and support, visit:
 - **Official Website**: https://formbricks.com

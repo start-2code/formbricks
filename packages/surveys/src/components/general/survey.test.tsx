@@ -328,7 +328,7 @@ describe("Survey", () => {
     });
   });
 
-  test("never renders Formbricks branding", () => {
+  test("never renders ActiveSurveys branding", () => {
     render(
       <Survey
         survey={mockSurvey}

@@ -3,13 +3,13 @@ description: It should be used **only when the agent explicitly requests databas
 alwaysApply: false
 ---
 
-# Formbricks Database Schema Reference
+# ActiveSurveys Database Schema Reference
 
-This rule provides a reference to the Formbricks database structure. For the most up-to-date and complete schema definitions, please refer to the schema.prisma file directly.
+This rule provides a reference to the ActiveSurveys database structure. For the most up-to-date and complete schema definitions, please refer to the schema.prisma file directly.
 
 ## Database Overview
 
-Formbricks uses PostgreSQL with Prisma ORM. The schema is designed for multi-tenancy with strong data isolation between organizations.
+ActiveSurveys uses PostgreSQL with Prisma ORM. The schema is designed for multi-tenancy with strong data isolation between organizations.
 
 ### Core Hierarchy
 
@@ -102,4 +102,4 @@ const contact = await prisma.contact.findUnique({
 });
 ```
 
-This schema supports Formbricks' core functionality: multi-tenant survey management, user targeting, response collection, and analysis, all while maintaining strict data isolation and security.
+This schema supports ActiveSurveys' core functionality: multi-tenant survey management, user targeting, response collection, and analysis, all while maintaining strict data isolation and security.

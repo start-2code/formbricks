@@ -4,14 +4,14 @@
   "type": "module",
   "license": "MIT",
   "version": "1.0.0",
-  "description": "Js core for Formbricks that contains the logic for executing the @formbricks/js library and is loaded asynchronously over the Formbricks API.",
+  "description": "Js core for ActiveSurveys that contains the logic for executing the @formbricks/js library and is loaded asynchronously over the ActiveSurveys API.",
   "homepage": "https://formbricks.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/formbricks/formbricks"
   },
   "keywords": [
-    "Formbricks",
+    "ActiveSurveys",
     "surveys",
     "experience management"
   ],
@@ -41,7 +41,7 @@
     "test": "vitest",
     "test:coverage": "vitest run --coverage"
   },
-  "author": "Formbricks <hola@formbricks.com>",
+  "author": "ActiveSurveys <hola@formbricks.com>",
   "devDependencies": {
     "@formbricks/config-typescript": "workspace:*",
     "@trivago/prettier-plugin-sort-imports": "5.2.2",

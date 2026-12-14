@@ -136,7 +136,7 @@ describe("setup.ts", () => {
       const result = await setup({ environmentId: "env_123", appUrl: "https://my.url" });
       expect(result.ok).toBe(true);
       expect(mockLogger.debug).toHaveBeenCalledWith(
-        "Formbricks is in error state, but debug mode is active. Resetting config and continuing."
+        "ActiveSurveys is in error state, but debug mode is active. Resetting config and continuing."
       );
     });
 

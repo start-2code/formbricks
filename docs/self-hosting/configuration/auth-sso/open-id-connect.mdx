@@ -1,12 +1,12 @@
 ---
 title: "Open ID Connect"
-description: "Configure Open ID Connect for secure Single Sign-On with your Formbricks instance. Implement enterprise-grade authentication for your survey platform with Open ID Connect."
+description: "Configure Open ID Connect for secure Single Sign-On with your ActiveSurveys instance. Implement enterprise-grade authentication for your survey platform with Open ID Connect."
 icon: "key"
 ---
 
-<Note>OpenID Connect is part of the Formbricks [Enterprise Edition](/self-hosting/advanced/license)</Note>
+<Note>OpenID Connect is part of the ActiveSurveys [Enterprise Edition](/self-hosting/advanced/license)</Note>
 
-Integrating your own OIDC (OpenID Connect) instance with your Formbricks instance allows users to log in using their OIDC credentials, ensuring a secure and streamlined user experience. Please follow the steps below to set up OIDC for your Formbricks instance.
+Integrating your own OIDC (OpenID Connect) instance with your ActiveSurveys instance allows users to log in using their OIDC credentials, ensuring a secure and streamlined user experience. Please follow the steps below to set up OIDC for your ActiveSurveys instance.
 
 - Configure your OIDC provider & get the following variables:
 
@@ -24,7 +24,7 @@ Integrating your own OIDC (OpenID Connect) instance with your Formbricks instanc
 
 - Update these environment variables in your `docker-compose.yml` or pass it directly to the running container.
 
-An example configuration for a FusionAuth OpenID Connect in Formbricks would look like:
+An example configuration for a FusionAuth OpenID Connect in ActiveSurveys would look like:
 
 
 ```yml Formbricks Env for FusionAuth OIDC
@@ -38,6 +38,6 @@ OIDC_SIGNING_ALGORITHM=HS256
 
 - Set an environment variable `OIDC_DISPLAY_NAME` to the display name of your OIDC provider.
 
-- Restart your Formbricks instance.
+- Restart your ActiveSurveys instance.
 
 - You're all set! Users can now sign up & log in using their OIDC credentials.

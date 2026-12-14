@@ -111,7 +111,7 @@ export class UpdateQueue {
 
             if (Object.keys(currentUpdates.attributes ?? {}).length > 0 && !effectiveUserId) {
               const errorMessage =
-                "Formbricks can't set attributes without a userId! Please set a userId first with the setUserId function";
+                "ActiveSurveys can't set attributes without a userId! Please set a userId first with the setUserId function";
               logger.error(errorMessage);
               this.clearUpdates();
             }

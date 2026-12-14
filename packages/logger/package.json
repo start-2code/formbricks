@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "homepage": "https://formbricks.com",
   "license": "MIT",
-  "description": "Logger for Formbricks",
+  "description": "Logger for ActiveSurveys",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "repository": {
@@ -13,7 +13,7 @@
     "url": "https://github.com/formbricks/formbricks"
   },
   "keywords": [
-    "Formbricks",
+    "ActiveSurveys",
     "logger",
     "logging"
   ],
@@ -33,7 +33,7 @@
     "build": "tsc && vite build",
     "test": "vitest run"
   },
-  "author": "Formbricks <hola@formbricks.com>",
+  "author": "ActiveSurveys <hola@formbricks.com>",
   "dependencies": {
     "zod": "3.24.4",
     "pino": "9.6.0",

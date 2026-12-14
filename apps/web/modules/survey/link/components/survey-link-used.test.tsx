@@ -41,7 +41,7 @@ describe("SurveyLinkUsed", () => {
     expect(screen.getByText("Custom Subheading")).toBeInTheDocument();
   });
 
-  test("renders footer with link to Formbricks when branding is enabled", () => {
+  test("renders footer with link to ActiveSurveys when branding is enabled", () => {
     render(<SurveyLinkUsed singleUseMessage={null} project={mockProject} />);
 
     const link = document.querySelector('a[href="https://formbricks.com"]');

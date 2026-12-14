@@ -176,7 +176,7 @@ describe("EnterpriseSettingsPage", () => {
     cleanup();
   });
 
-  test("renders correctly for an owner when not on Formbricks Cloud", async () => {
+  test("renders correctly for an owner when not on ActiveSurveys Cloud", async () => {
     vi.resetModules();
     await vi.doMock("@/modules/ee/license-check/lib/license", () => ({
       getEnterpriseLicense: vi.fn().mockResolvedValue({

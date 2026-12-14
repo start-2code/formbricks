@@ -163,7 +163,7 @@ export const ProjectSettings = ({
                       <Input
                         value={field.value}
                         onChange={(name) => field.onChange(name)}
-                        placeholder="e.g. Formbricks"
+                        placeholder="e.g. ActiveSurveys"
                         className="bg-white"
                         autoFocus={true}
                       />

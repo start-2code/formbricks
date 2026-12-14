@@ -1,4 +1,4 @@
-# Formbricks Documentation
+# ActiveSurveys Documentation
 
 This documentation is built using Mintlify. Here's how to run it locally and contribute.
 
@@ -10,7 +10,7 @@ This documentation is built using Mintlify. Here's how to run it locally and con
 npm i -g mintlify
 ```
 
-2. Clone the Formbricks repository and navigate to the docs folder:
+2. Clone the ActiveSurveys repository and navigate to the docs folder:
 
 ```bash
 git clone https://github.com/formbricks/formbricks.git

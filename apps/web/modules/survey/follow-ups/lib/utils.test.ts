@@ -19,17 +19,17 @@ describe("getSurveyFollowUpsPermission", () => {
     vi.spyOn(constants, "IS_FORMBRICKS_CLOUD", "get").mockReturnValue(true);
   });
 
-  test("should return false for free plan on Formbricks Cloud", async () => {
+  test("should return false for free plan on ActiveSurveys Cloud", async () => {
     const result = await getSurveyFollowUpsPermission("free" as TOrganizationBillingPlan);
     expect(result).toBe(false);
   });
 
-  test("should return true for non-free plan on Formbricks Cloud", async () => {
+  test("should return true for non-free plan on ActiveSurveys Cloud", async () => {
     const result = await getSurveyFollowUpsPermission("startup" as TOrganizationBillingPlan);
     expect(result).toBe(true);
   });
 
-  test("should return true for any plan when not on Formbricks Cloud", async () => {
+  test("should return true for any plan when not on ActiveSurveys Cloud", async () => {
     vi.spyOn(constants, "IS_FORMBRICKS_CLOUD", "get").mockReturnValue(false);
     const result = await getSurveyFollowUpsPermission("free" as TOrganizationBillingPlan);
     expect(result).toBe(true);

@@ -21,7 +21,7 @@ export const trackAction = async (
 
   const aliasName = alias ?? name;
 
-  logger.debug(`Formbricks: Action "${aliasName}" tracked`);
+  logger.debug(`ActiveSurveys: Action "${aliasName}" tracked`);
 
   // get a list of surveys that are collecting insights
   const activeSurveys = appConfig.get().filteredSurveys;
@@ -65,7 +65,7 @@ export const trackCodeAction = async (
   if (!actionClass) {
     return err({
       code: "invalid_code",
-      message: `${code} action unknown. Please add this action in Formbricks first in order to use it in your code.`,
+      message: `${code} action unknown. Please add this action in ActiveSurveys first in order to use it in your code.`,
     });
   }
 

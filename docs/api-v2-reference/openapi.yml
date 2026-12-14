@@ -1,11 +1,11 @@
 openapi: 3.1.0
 info:
-  title: Formbricks API
-  description: Manage Formbricks resources programmatically.
+  title: ActiveSurveys API
+  description: Manage ActiveSurveys resources programmatically.
   version: 2.0.0
 servers:
   - url: https://app.formbricks.com/api/v2
-    description: Formbricks Cloud
+    description: ActiveSurveys Cloud
 tags:
   - name: Roles
     description: Operations for managing roles.
@@ -85,7 +85,7 @@ paths:
         - Client API - Response
       servers:
         - url: https://app.formbricks.com/api/v2
-          description: Formbricks Client
+          description: ActiveSurveys Client
   /client/{environmentId}/responses:
     post:
       security: []
@@ -113,12 +113,12 @@ paths:
         - Client API - Response
       servers:
         - url: https://app.formbricks.com/api/v2
-          description: Formbricks Client
+          description: ActiveSurveys Client
   /client/{environmentId}/contacts/{userId}/attributes:
     put:
       security: []
-      description: Update a contact's attributes in Formbricks to keep them in sync
-        with your app or when you want to set a custom attribute in Formbricks.
+      description: Update a contact's attributes in ActiveSurveys to keep them in sync
+        with your app or when you want to set a custom attribute in ActiveSurveys.
       parameters:
         - in: path
           name: environmentId
@@ -162,7 +162,7 @@ paths:
         - Client API - Contacts
       servers:
         - url: https://app.formbricks.com/api/v2
-          description: Formbricks Client
+          description: ActiveSurveys Client
   /client/{environmentId}/identify/contacts/{userId}:
     get:
       security: []
@@ -195,7 +195,7 @@ paths:
         - Client API - Contacts
       servers:
         - url: https://app.formbricks.com/api/v2
-          description: Formbricks Client
+          description: ActiveSurveys Client
   /client/{environmentId}/displays:
     post:
       security: []
@@ -223,11 +223,11 @@ paths:
         - Client API - Display
       servers:
         - url: https://app.formbricks.com/api/v2
-          description: Formbricks Client
+          description: ActiveSurveys Client
   /client/{environmentId}/environment:
     get:
       security: []
-      description: "Retrieves the environment state to be used in Formbricks SDKs.
+      description: "Retrieves the environment state to be used in ActiveSurveys SDKs.
         **Cache Behavior**: This endpoint uses server-side caching with a
         **5-minute TTL (Time To Live)**. Any changes to surveys, action classes,
         project settings, or other environment data will take up to 5 minutes to
@@ -255,7 +255,7 @@ paths:
         - Client API - Environment
       servers:
         - url: https://app.formbricks.com/api/v2
-          description: Formbricks Client
+          description: ActiveSurveys Client
   /client/{environmentId}/user:
     post:
       security: []
@@ -286,7 +286,7 @@ paths:
         - Client API - User
       servers:
         - url: https://app.formbricks.com/api/v2
-          description: Formbricks Client
+          description: ActiveSurveys Client
   /client/{environmentId}/storage:
     post:
       security: []
@@ -397,7 +397,7 @@ paths:
                   error: Survey survey123 not found
       servers:
         - url: https://app.formbricks.com/api/v2
-          description: Formbricks API Server
+          description: ActiveSurveys API Server
   /client/{environmentId}/storage/local:
     post:
       security: []
@@ -529,7 +529,7 @@ paths:
                   error: File upload failed
       servers:
         - url: https://app.formbricks.com/api/v2
-          description: Formbricks API Server
+          description: ActiveSurveys API Server
   /roles:
     get:
       operationId: getRoles
@@ -621,7 +621,7 @@ paths:
   /responses:
     servers: &a6
       - url: https://app.formbricks.com/api/v2/management
-        description: Formbricks Management API
+        description: ActiveSurveys Management API
     get:
       operationId: getResponses
       summary: Get responses
@@ -2691,7 +2691,7 @@ paths:
   /{organizationId}/teams:
     servers: &a11
       - url: https://app.formbricks.com/api/v2/organizations
-        description: Formbricks Organizations API
+        description: ActiveSurveys Organizations API
     get:
       operationId: getTeams
       summary: Get teams
@@ -3297,7 +3297,7 @@ paths:
       operationId: getUsers
       summary: Get users
       description: Gets users from the database.<br />Only available for self-hosted
-        Formbricks.
+        ActiveSurveys.
       tags:
         - Organizations API - Users
       parameters:
@@ -3433,7 +3433,7 @@ paths:
       operationId: createUser
       summary: Create a user
       description: Create a new user in the database.<br />Only available for
-        self-hosted Formbricks.
+        self-hosted ActiveSurveys.
       tags:
         - Organizations API - Users
       parameters:
@@ -3536,7 +3536,7 @@ paths:
       operationId: updateUser
       summary: Update a user
       description: Updates an existing user in the database.<br />Only available for
-        self-hosted Formbricks.
+        self-hosted ActiveSurveys.
       tags:
         - Organizations API - Users
       parameters:
@@ -3637,7 +3637,7 @@ components:
       type: apiKey
       in: header
       name: x-api-key
-      description: Use your Formbricks x-api-key to authenticate.
+      description: Use your ActiveSurveys x-api-key to authenticate.
   schemas:
     role:
       type: object

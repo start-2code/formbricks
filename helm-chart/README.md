@@ -2,7 +2,7 @@
 
 ![Version: 0.0.0-dev](https://img.shields.io/badge/Version-0.0.0--dev-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
-A Helm chart for Formbricks with PostgreSQL, Redis
+A Helm chart for ActiveSurveys with PostgreSQL, Redis
 
 **Homepage:** <https://formbricks.com/docs/self-hosting/setup/kubernetes>
 
@@ -10,7 +10,7 @@ A Helm chart for Formbricks with PostgreSQL, Redis
 
 | Name | Email | Url |
 | ---- | ------ | --- |
-| Formbricks | <info@formbricks.com> |  |
+| ActiveSurveys | <info@formbricks.com> |  |
 
 ## Requirements
 

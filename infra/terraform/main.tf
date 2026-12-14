@@ -447,7 +447,7 @@ module "eks_blueprints_addons" {
   tags = local.tags
 }
 
-### Formbricks App
+### ActiveSurveys App
 
 moved {
   from = module.formbricks_s3_bucket

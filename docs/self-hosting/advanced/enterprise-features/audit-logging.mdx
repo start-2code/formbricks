@@ -1,13 +1,13 @@
 ---
 title: Audit Logging
 sidebarTitle: Audit Logging
-description: Enable comprehensive audit logs for your Formbricks instance.
+description: Enable comprehensive audit logs for your ActiveSurveys instance.
 icon: file-shield
 ---
 
 import Hint from "@theme/Hint";
 
-Audit logs record **who** did **what**, **when**, **from where**, and **with what outcome** across your Formbricks instance.
+Audit logs record **who** did **what**, **when**, **from where**, and **with what outcome** across your ActiveSurveys instance.
 
 
 ---
@@ -69,7 +69,7 @@ Key fields:
 
 ## Centralized logging and compliance
 
-Formbricks audit logs are designed to work with modern centralized logging architectures:
+ActiveSurveys audit logs are designed to work with modern centralized logging architectures:
 
 - **Stdout delivery**: Logs are written to stdout for immediate collection by log forwarding agents
 - **Centralized integrity**: Log integrity and immutability are handled by your centralized logging platform (ELK Stack, Splunk, CloudWatch, etc.)
@@ -80,8 +80,8 @@ Formbricks audit logs are designed to work with modern centralized logging archi
 
 - **Redacted secrets:** Sensitive fields (e‑mails, access tokens, passwords…) are replaced with `"********"` before being written.
 - **Failure events count:** Both successful *and* failed operations are logged.
-- **Single source of truth:** The same logs power the `Formbricks` UI and API endpoints.
-- **Scope limitation:** For now, **only events triggered inside the `Formbricks` application** are audited. This means:
+- **Single source of truth:** The same logs power the `ActiveSurveys` UI and API endpoints.
+- **Scope limitation:** For now, **only events triggered inside the `ActiveSurveys` application** are audited. This means:
   - **Embed and Link Surveys** are **not** included in the audit logs.
   - **Survey responses** created via the client API or client-side SDKs are **not** audited.
 

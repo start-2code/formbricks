@@ -1,16 +1,16 @@
 ---
 title: "Custom SSL Certificate"
-description: "Using Formbricks One-Click Setup with a Custom SSL Certificate."
+description: "Using ActiveSurveys One-Click Setup with a Custom SSL Certificate."
 icon: "lock"
 ---
 
 <Note>
-  Formbricks One-Click setup already comes with a valid SSL certificate using **Let's Encrypt**. This guide is only if you already have a valid SSL certificate that you need to use due to company policy or other requirements.
+  ActiveSurveys One-Click setup already comes with a valid SSL certificate using **Let's Encrypt**. This guide is only if you already have a valid SSL certificate that you need to use due to company policy or other requirements.
 </Note>
 
-Formbricks' One-Click setup automatically creates an SSL certificate using **Let's Encrypt**. However, some setups need a custom SSL certificate. This is common for intranets or systems with special certificate rules that use an internal or custom certificate authority (CA).
+ActiveSurveys' One-Click setup automatically creates an SSL certificate using **Let's Encrypt**. However, some setups need a custom SSL certificate. This is common for intranets or systems with special certificate rules that use an internal or custom certificate authority (CA).
 
-### Step 1: Navigate to the Formbricks Folder
+### Step 1: Navigate to the ActiveSurveys Folder
 
 Move into the `formbricks/` directory:
 
@@ -129,7 +129,7 @@ Modify the configuration to enforce SSL. The rest of the configuration should re
 
 ## Summary
 
-* **Navigate to the Formbricks folder**
+* **Navigate to the ActiveSurveys folder**
 
 * **Create a `certs/` folder** and move your certificate files inside.
 
@@ -143,7 +143,7 @@ Modify the configuration to enforce SSL. The rest of the configuration should re
 
 * **Update `docker-compose.yml`** to use your custom SSL certificate.
 
-This setup ensures that Formbricks securely communicates using your own SSL certificate. 🚀
+This setup ensures that ActiveSurveys securely communicates using your own SSL certificate. 🚀
 
 If you have any questions or require help, feel free to reach out to us on [**GitHub Discussions**](https://github.com/formbricks/formbricks/discussions). 😃[
 ](https://formbricks.com/docs/developer-docs/rest-api)

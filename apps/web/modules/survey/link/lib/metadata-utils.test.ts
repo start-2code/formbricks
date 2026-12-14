@@ -139,7 +139,7 @@ describe("Metadata Utils", () => {
       });
     });
 
-    test("adds Formbricks to title when IS_FORMBRICKS_CLOUD is true", async () => {
+    test("adds ActiveSurveys to title when IS_FORMBRICKS_CLOUD is true", async () => {
       // Temporarily modify the mocked module
       vi.doMock("@/lib/constants", () => ({
         IS_FORMBRICKS_CLOUD: true,
@@ -165,7 +165,7 @@ describe("Metadata Utils", () => {
 
       const result = await getBasicSurveyMetadataWithCloudMock(mockSurveyId);
 
-      expect(result.title).toBe("Test Survey | Formbricks");
+      expect(result.title).toBe("Test Survey | ActiveSurveys");
 
       // Reset the mock
       vi.doMock("@/lib/constants", () => ({

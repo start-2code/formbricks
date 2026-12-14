@@ -6,16 +6,16 @@ description: Send survey responses automatically to Slack workspace.
 Send survey responses automatically to Slack workspace.
 
 <Note>
-  If you are using Formbricks Cloud, you will need to configure this
+  If you are using ActiveSurveys Cloud, you will need to configure this
   integration differently. Please follow this guide
   [here](/xm-and-surveys/core-features/integrations/slack) to set it up.
 </Note>
 
 ## Setup
 
-Enabling the Slack Integration in a self-hosted environment requires a setup using slack workspace account and changing the environment variables of your Formbricks instance.
+Enabling the Slack Integration in a self-hosted environment requires a setup using slack workspace account and changing the environment variables of your ActiveSurveys instance.
 
-<Note>Make sure your self-hosted Formbricks instance works with SSL as Slack requires it.</Note>
+<Note>Make sure your self-hosted ActiveSurveys instance works with SSL as Slack requires it.</Note>
 
 * Create a Slack workspace if you don't have one already.
 
@@ -43,7 +43,7 @@ Enabling the Slack Integration in a self-hosted environment requires a setup usi
 
 * Now, click on **Install to Workspace** and **Allow** the permissions.
 
-* Go to the **Basic Information** tab on the sidebar and copy the **Client ID** and **Client Secret**. Copy them & add it to your **Formbricks environment variables** as in the docker compose file:
+* Go to the **Basic Information** tab on the sidebar and copy the **Client ID** and **Client Secret**. Copy them & add it to your **ActiveSurveys environment variables** as in the docker compose file:
 
 * `SLACK_CLIENT_ID` - OAuth Client ID
 
@@ -53,7 +53,7 @@ Enabling the Slack Integration in a self-hosted environment requires a setup usi
 
 * Scroll down to the **Share your app with other workspaces** section, complete the checklist and click on the **Activate public distribution** button.
 
-Voila! You have successfully enabled the Slack integration in your self-hosted Formbricks instance. Now you can follow the steps mentioned in the [Slack Integration](/xm-and-surveys/core-features/integrations/slack) section to link a Slack workspace with Formbricks.
+Voila! You have successfully enabled the Slack integration in your self-hosted ActiveSurveys instance. Now you can follow the steps mentioned in the [Slack Integration](/xm-and-surveys/core-features/integrations/slack) section to link a Slack workspace with ActiveSurveys.
 
 
 

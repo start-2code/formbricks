@@ -78,7 +78,7 @@ export class ResponseQueue {
         return;
       }
 
-      console.error(`Formbricks: Failed to send response. Retrying... ${attempts}`);
+      console.error(`ActiveSurveys: Failed to send response. Retrying... ${attempts}`);
       await delay(1000); // wait for 1 second before retrying
       attempts++;
     }
@@ -127,7 +127,7 @@ export class ResponseQueue {
       }
       return ok(true);
     } catch (error) {
-      console.error("Formbricks: Error sending response", error);
+      console.error("ActiveSurveys: Error sending response", error);
       return err({
         code: "internal_server_error",
         message: "An error occurred while sending the response.",

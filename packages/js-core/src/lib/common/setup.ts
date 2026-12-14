@@ -106,21 +106,21 @@ export const setup = async (
   if (existingConfig?.status.value === "error") {
     if (isDebug) {
       logger.debug(
-        "Formbricks is in error state, but debug mode is active. Resetting config and continuing."
+        "ActiveSurveys is in error state, but debug mode is active. Resetting config and continuing."
       );
       config.resetConfig();
       return okVoid();
     }
 
-    console.error("🧱 Formbricks - Formbricks was set to an error state.");
+    console.error("🧱 ActiveSurveys - ActiveSurveys was set to an error state.");
 
     const expiresAt = existingConfig.status.expiresAt;
 
     if (expiresAt && isNowExpired(new Date(expiresAt))) {
-      console.error("🧱 Formbricks - Error state is not expired, skipping initialization");
+      console.error("🧱 ActiveSurveys - Error state is not expired, skipping initialization");
       return okVoid();
     }
-    console.error("🧱 Formbricks - Error state is expired. Continuing with initialization.");
+    console.error("🧱 ActiveSurveys - Error state is expired. Continuing with initialization.");
   }
 
   logger.debug("Start setup");

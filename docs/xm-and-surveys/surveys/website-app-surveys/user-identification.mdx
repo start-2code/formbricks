@@ -5,19 +5,19 @@ icon: "user"
 ---
 
 <Note>
-  User identification is part of the Formbricks [Enterprise Edition](/self-hosting/advanced/license). 
+  User identification is part of the ActiveSurveys [Enterprise Edition](/self-hosting/advanced/license). 
 </Note>
 
 ### Understanding Identified vs Unidentified Users
 
-In Formbricks, understanding the difference between identified and unidentified users is crucial for effective survey segmentation and targeted feedback collection.
+In ActiveSurveys, understanding the difference between identified and unidentified users is crucial for effective survey segmentation and targeted feedback collection.
 
 | Feature                                                  | Unidentified Users | Identified Users |
 | -------------------------------------------------------- | ------------------ | ---------------- |
 | Show surveys based on **trigger** actions                | ✅                 | ✅               |
 | Set **recontact details** to avoid survey fatique        | ✅                 | ✅               |
 | Target a subset of users using **attributes & segments** | ❌                 | ✅               |
-| Collect **user information** in Formbricks               | ❌                 | ✅               |
+| Collect **user information** in ActiveSurveys               | ❌                 | ✅               |
 | Track **custom attributes**                              | ❌                 | ✅               |
 | Counts towards your **monthly tacked user (MTU)** limit  | ❌                 | ✅               |
 | Recommended for **public-facing websites**               | ✅                 | ❌               |
@@ -25,13 +25,13 @@ In Formbricks, understanding the difference between identified and unidentified 
 
 ## Identified Users
 
-Identified users are those for whom specific information has been set, notably the userId. This identification allows for more precise targeting of surveys and a deeper understanding of the feedback provided. When enabled, all information specified by you and all actions are sent to Formbricks.
+Identified users are those for whom specific information has been set, notably the userId. This identification allows for more precise targeting of surveys and a deeper understanding of the feedback provided. When enabled, all information specified by you and all actions are sent to ActiveSurveys.
 
 This method is recommended for applications where users are required to log in and will often return.
 
 ### Setting User ID
 
-To enable user identification, call the `setUserId` function of Formbricks and pass the user id. The user will show up in the Formbricks dashboard. Use a unique string, like a database ID or a unique email address. You can also anonymize the identifier, as long as it is unique for each user.
+To enable user identification, call the `setUserId` function of ActiveSurveys and pass the user id. The user will show up in the ActiveSurveys dashboard. Use a unique string, like a database ID or a unique email address. You can also anonymize the identifier, as long as it is unique for each user.
 
 ```javascript
 formbricks.setUserId("<user-id>");
@@ -67,7 +67,7 @@ formbricks.setAttributes({
 
 ### Logging Out Users
 
-When a user logs out of your webpage, also log them out of Formbricks to prevent activity from being linked to the wrong user. Use the logout function:
+When a user logs out of your webpage, also log them out of ActiveSurveys to prevent activity from being linked to the wrong user. Use the logout function:
 
 ```javascript Logging out User
 formbricks.logout();

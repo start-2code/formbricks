@@ -29,7 +29,7 @@ describe("replaceRecallInfo", () => {
   };
 
   const variables: TResponseVariables = {
-    productName: "Formbricks",
+    productName: "ActiveSurveys",
     userRole: "Admin",
     lastLogin: "2024-03-10",
   };
@@ -42,7 +42,7 @@ describe("replaceRecallInfo", () => {
 
   test("should replace recall info from variables if not in responseData", () => {
     const text = "Product: #recall:productName/fallback:N/A#. Role: #recall:userRole/fallback:User#.";
-    const expected = "Product: Formbricks. Role: Admin.";
+    const expected = "Product: ActiveSurveys. Role: Admin.";
     expect(replaceRecallInfo(text, responseData, variables)).toBe(expected);
   });
 
@@ -147,7 +147,7 @@ describe("parseRecallInformation", () => {
   };
 
   const variables: TResponseVariables = {
-    productName: "Formbricks",
+    productName: "ActiveSurveys",
     userRole: "Admin",
     lastLogin: "2024-03-10",
     surveyType: "Onboarding",
@@ -179,7 +179,7 @@ describe("parseRecallInformation", () => {
       headline: { en: "Main Question" },
       subheader: { en: "Details: #recall:productName/fallback:N/A#." },
     };
-    const expectedSubheader = "Details: Formbricks.";
+    const expectedSubheader = "Details: ActiveSurveys.";
     const result = parseRecallInformation(question, "en", responseData, variables);
     expect(result.subheader?.en).toBe(expectedSubheader);
   });

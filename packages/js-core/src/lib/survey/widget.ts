@@ -216,8 +216,8 @@ const loadFormbricksSurveysExternally = (): Promise<typeof window.formbricksSurv
         resolve(window.formbricksSurveys);
       };
       script.onerror = (error) => {
-        console.error("Failed to load Formbricks Surveys library:", error);
-        reject(new Error(`Failed to load Formbricks Surveys library: ${error as string}`));
+        console.error("Failed to load ActiveSurveys library:", error);
+        reject(new Error(`Failed to load ActiveSurveys library: ${error as string}`));
       };
       document.head.appendChild(script);
     }

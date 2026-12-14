@@ -3,7 +3,7 @@ description:
 globs: 
 alwaysApply: false
 ---
-# Formbricks Architecture & Patterns
+# ActiveSurveys Architecture & Patterns
 
 ## Monorepo Structure
 

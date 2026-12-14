@@ -12,7 +12,7 @@ const HTML_TEMPLATE = `<head>
         if (window.formbricks) {
           window.formbricks.setup({environmentId: "ENVIRONMENT_ID", appUrl: "http://localhost:3000"});
         } else {
-          console.error("Formbricks library failed to load properly. The formbricks object is not available.");
+          console.error("ActiveSurveys library failed to load properly. The formbricks object is not available.");
         }
       };
       e.parentNode.insertBefore(t, e);
@@ -21,7 +21,7 @@ const HTML_TEMPLATE = `<head>
 </head>
 
 <body style="background-color: #fff">
-  <p>This is my sample page using the Formbricks JS javascript widget</p>
+  <p>This is my sample page using the ActiveSurveys JS javascript widget</p>
 </body>
 `;
 
@@ -104,7 +104,7 @@ test.describe("JS Package Test", async () => {
 
     await expect(page.locator("#formbricks-modal-container")).toHaveCount(1);
     await expect(
-      page.locator("#questionCard-0").getByRole("link", { name: "Powered by Formbricks" })
+      page.locator("#questionCard-0").getByRole("link", { name: "Powered by ActiveSurveys" })
     ).toBeVisible();
 
     // Fill the survey

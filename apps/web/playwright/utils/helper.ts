@@ -107,7 +107,7 @@ export const finishOnboarding = async (
 ): Promise<void> => {
   await page.waitForURL(/\/organizations\/[^/]+\/projects\/new\/mode/);
 
-  await page.getByRole("button", { name: "Formbricks Surveys Multi-" }).click();
+  await page.getByRole("button", { name: "ActiveSurveys Multi-" }).click();
 
   if (projectChannel === "app") {
     await page.getByRole("button", { name: "In-product surveys" }).click();
@@ -116,8 +116,8 @@ export const finishOnboarding = async (
   }
 
   // await page.getByRole("button", { name: "Proven methods SaaS" }).click();
-  await page.getByPlaceholder("e.g. Formbricks").click();
-  await page.getByPlaceholder("e.g. Formbricks").fill("My Project");
+  await page.getByPlaceholder("e.g. ActiveSurveys").click();
+  await page.getByPlaceholder("e.g. ActiveSurveys").fill("My Project");
   await page.locator("#form-next-button").click();
 
   if (projectChannel !== "link") {

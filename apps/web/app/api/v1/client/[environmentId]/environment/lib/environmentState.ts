@@ -43,7 +43,7 @@ export const getEnvironmentState = async (
         ]);
       }
 
-      // Check monthly response limits for Formbricks Cloud
+      // Check monthly response limits for ActiveSurveys Cloud
       let isMonthlyResponsesLimitReached = false;
       if (IS_FORMBRICKS_CLOUD) {
         const monthlyResponseLimit = organization.billing.limits.monthly.responses;

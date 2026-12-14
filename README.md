@@ -10,7 +10,7 @@
 
 </a>
 
-<h3 align="center">Formbricks</h3>
+<h3 align="center">ActiveSurveys</h3>
 
 <p align="center">
 The Open Source Qualtrics Alternative
@@ -40,17 +40,17 @@ The Open Source Qualtrics Alternative
 <a href="https://trendshift.io/repositories/2570" target="_blank"><img src="https://trendshift.io/api/badge/repositories/2570" alt="Trendshift Badge for formbricks/formbricks" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 </p>
 
-## ✨ About Formbricks
+## ✨ About ActiveSurveys
 
 <img width="1527" alt="formbricks-sneak" src="https://github-production-user-asset-6210df.s3.amazonaws.com/675065/249441967-ccb89ea3-82b4-4bf2-8d2c-528721ec313b.png">
 
-Formbricks provides a free and open source surveying platform. Gather feedback at every point in the user journey with beautiful in-app, website, link and email surveys. Build on top of Formbricks or leverage prebuilt data analysis capabilities.
+ActiveSurveys provides a free and open source surveying platform. Gather feedback at every point in the user journey with beautiful in-app, website, link and email surveys. Build on top of ActiveSurveys or leverage prebuilt data analysis capabilities.
 
 **Try it out in the cloud at [formbricks.com](https://app.formbricks.com/auth/signup)**
 
 ## 💪 Mission: Empower your team, craft an irresistible experience.
 
-Formbricks is both a free and open source survey platform - and a privacy-first experience management platform. Use in-app, website, link and email surveys to gather user and customer insights at every point of their journey. Leverage Formbricks Insight Platform or build your own. Life's too short for mediocre UX.
+ActiveSurveys is both a free and open source survey platform - and a privacy-first experience management platform. Use in-app, website, link and email surveys to gather user and customer insights at every point of their journey. Leverage ActiveSurveys Insight Platform or build your own. Life's too short for mediocre UX.
 
 ### Table of Contents
 
@@ -86,7 +86,7 @@ Formbricks is both a free and open source survey platform - and a privacy-first 
 
 - 👨‍👩‍👦 Invite your organization members to **collaborate** on your surveys.
 
-- 🔌 Integrate Formbricks with **Slack, Notion, Zapier, n8n and more**.
+- 🔌 Integrate ActiveSurveys with **Slack, Notion, Zapier, n8n and more**.
 
 - 🔒 All **open source**, transparent and self-hostable.
 
@@ -112,21 +112,21 @@ Formbricks is both a free and open source survey platform - and a privacy-first 
 
 ## 🚀 Getting started
 
-We've got several options depending on your need to help you quickly get started with Formbricks.
+We've got several options depending on your need to help you quickly get started with ActiveSurveys.
 
 <a id="cloud-version"></a>
 
 ### ☁️ Cloud Version
 
-Formbricks has a hosted cloud offering with a generous free plan to get you up and running as quickly as possible. To get started, please visit [formbricks.com](https://app.formbricks.com/auth/signup).
+ActiveSurveys has a hosted cloud offering with a generous free plan to get you up and running as quickly as possible. To get started, please visit [formbricks.com](https://app.formbricks.com/auth/signup).
 
 <a id="self-hosted-version"></a>
 
-### 🐳 Self-hosting Formbricks
+### 🐳 Self-hosting ActiveSurveys
 
-Formbricks is available Open-Source under AGPLv3 license. You can host Formbricks on your own servers using Docker without a subscription.
+ActiveSurveys is available Open-Source under AGPLv3 license. You can host ActiveSurveys on your own servers using Docker without a subscription.
 
-If you opt for self-hosting Formbricks, here are a few options to consider:
+If you opt for self-hosting ActiveSurveys, here are a few options to consider:
 
 #### Docker
 
@@ -136,19 +136,19 @@ To get started with self-hosting with Docker, take a look at our [self-hosting d
 
 ##### Railway
 
-You can deploy Formbricks on [Railway](https://railway.app) using the button below.
+You can deploy ActiveSurveys on [Railway](https://railway.app) using the button below.
 
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template/PPDzCd)
 
 ##### RepoCloud
 
-Or you can also deploy Formbricks on [RepoCloud](https://repocloud.io) using the button below.
+Or you can also deploy ActiveSurveys on [RepoCloud](https://repocloud.io) using the button below.
 
 [![Deploy on RepoCloud](https://d16t0pc4846x52.cloudfront.net/deploy.png)](https://repocloud.io/details/?app_id=254)
 
 ##### Zeabur
 
-Or you can also deploy Formbricks on [Zeabur](https://zeabur.com) using the button below.
+Or you can also deploy ActiveSurveys on [Zeabur](https://zeabur.com) using the button below.
 
 [![Deploy to Zeabur](https://zeabur.com/button.svg)](https://zeabur.com/templates/G4TUJL)
 
@@ -158,7 +158,7 @@ Or you can also deploy Formbricks on [Zeabur](https://zeabur.com) using the butt
 
 ### Prerequisites
 
-Here is what you need to be able to run Formbricks:
+Here is what you need to be able to run ActiveSurveys:
 
 - [Node.js](https://nodejs.org/en) (Version: >=18.x)
 
@@ -182,7 +182,7 @@ To get started locally, we've got a [guide to help you](https://formbricks.com/d
 
 ## ✍️ Contribution
 
-We are very happy if you are interested in contributing to Formbricks 🤗
+We are very happy if you are interested in contributing to ActiveSurveys 🤗
 
 Here are a few options:
 
@@ -222,20 +222,20 @@ We take security very seriously. If you come across any security vulnerabilities
 
 ## 👩‍⚖️ License
 
-### The AGPL Formbricks Core
+### The AGPL ActiveSurveys Core
 
-The Formbricks core application is licensed under the [AGPLv3 Open Source License](https://github.com/formbricks/formbricks/blob/main/LICENSE). The core application is fully functional and includes everything you need to design & run link surveys, website surveys and in-app surveys. You can use the software for free for personal and commercial use. You're also allowed to create and distribute modified versions as long as you document the changes you make incl. date. The AGPL license requires you to publish your modified version under the AGPLv3 license as well.
+The ActiveSurveys core application is licensed under the [AGPLv3 Open Source License](https://github.com/formbricks/formbricks/blob/main/LICENSE). The core application is fully functional and includes everything you need to design & run link surveys, website surveys and in-app surveys. You can use the software for free for personal and commercial use. You're also allowed to create and distribute modified versions as long as you document the changes you make incl. date. The AGPL license requires you to publish your modified version under the AGPLv3 license as well.
 
 ### The Enterprise Edition
 
-Additional to the AGPL licensed Formbricks core, this repository contains code licensed under an Enterprise license. The [code](https://github.com/formbricks/formbricks/tree/main/apps/web/modules/ee) and [license](https://github.com/formbricks/formbricks/blob/main/apps/web/modules/ee/LICENSE) for the enterprise functionality can be found in the `/apps/web/modules/ee` folder of this repository. This additional functionality is not part of the AGPLv3 licensed Formbricks core and is designed to meet the needs of larger teams and enterprises. This advanced functionality is already included in the Docker images, but you need an [Enterprise License Key](https://formbricks.com/docs/self-hosting/enterprise) to unlock it.
+Additional to the AGPL licensed ActiveSurveys core, this repository contains code licensed under an Enterprise license. The [code](https://github.com/formbricks/formbricks/tree/main/apps/web/modules/ee) and [license](https://github.com/formbricks/formbricks/blob/main/apps/web/modules/ee/LICENSE) for the enterprise functionality can be found in the `/apps/web/modules/ee` folder of this repository. This additional functionality is not part of the AGPLv3 licensed ActiveSurveys core and is designed to meet the needs of larger teams and enterprises. This advanced functionality is already included in the Docker images, but you need an [Enterprise License Key](https://formbricks.com/docs/self-hosting/enterprise) to unlock it.
 
-### White-Labeling Formbricks and Other Licensing Needs
+### White-Labeling ActiveSurveys and Other Licensing Needs
 
-We currently do not offer Formbricks white-labeled. That means that we don't sell a license which let's other companies resell Formbricks to third parties under their name nor take parts (like the survey editor) out of Formbricks to add to their own software products. Any other needs? [Send us an email](mailto:hola@formbricks.com).
+We currently do not offer ActiveSurveys white-labeled. That means that we don't sell a license which let's other companies resell ActiveSurveys to third parties under their name nor take parts (like the survey editor) out of ActiveSurveys to add to their own software products. Any other needs? [Send us an email](mailto:hola@formbricks.com).
 
 ### Why charge for Enterprise Features?
 
-The Enterprise Edition allows us to fund the development of Formbricks sustainably. It guarantees that the free and open-source surveying infrastructure we're building will be around for decades to come.
+The Enterprise Edition allows us to fund the development of ActiveSurveys sustainably. It guarantees that the free and open-source surveying infrastructure we're building will be around for decades to come.
 
 <p align="right"><a href="#top">🔼 Back to top</a></p>

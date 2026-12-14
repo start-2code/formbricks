@@ -72,7 +72,7 @@ describe("SetupInstructions Component", () => {
 
     // Wait for the HTML instructions to appear.
     await waitFor(() => {
-      expect(screen.getByText(/<!-- START Formbricks Surveys -->/i)).toBeInTheDocument();
+      expect(screen.getByText(/<!-- START ActiveSurveys -->/i)).toBeInTheDocument();
     });
   });
 

@@ -1,7 +1,7 @@
 ---
 title: "Docs Feedback"
 icon: "comment"
-description: "A step-by-step guide to getting feedback on your Documentation with Formbricks"
+description: "A step-by-step guide to getting feedback on your Documentation with ActiveSurveys"
 ---
 
 
@@ -15,7 +15,7 @@ Your users don’t spend as much time thinking about your product as you do. To 
 
 To get this running, you'll need a bit of time. Here are the steps we're going through:
 
-- Set up Formbricks Cloud
+- Set up ActiveSurveys Cloud
 
 - Build the frontend
 
@@ -23,9 +23,9 @@ To get this running, you'll need a bit of time. Here are the steps we're going t
 
 - Test
 
-## 1. Setting up Formbricks Cloud
+## 1. Setting up ActiveSurveys Cloud
 
-- Create a [Formbricks Cloud](https://app.formbricks.com/auth/signup) account.
+- Create a [ActiveSurveys Cloud](https://app.formbricks.com/auth/signup) account.
 
 - In the top-right menu, you can switch between “Development” and “Production” environments. These are separate, so your test data won’t affect real insights. Switch to “Development”:
 
@@ -57,7 +57,7 @@ To get this running, you'll need a bit of time. Here are the steps we're going t
 
 ![select nonevent](/images/xm-and-surveys/xm/best-practices/docs-feedback/select-action.webp)
 
-**You’re all setup in Formbricks Cloud for now 👍**
+**You’re all setup in ActiveSurveys Cloud for now 👍**
 
 ## 2. Build the frontend
 
@@ -69,7 +69,7 @@ To get this running, you'll need a bit of time. Here are the steps we're going t
 
 Before we start, lets talk about the widget. It works like this:
 
-* Once the user selects yes/no, a partial response is sent to the Formbricks API. It includes the feedback and the current page url.
+* Once the user selects yes/no, a partial response is sent to the ActiveSurveys API. It includes the feedback and the current page url.
 
 * Then the user is presented with an additional open text field to further explain their choice. Once it's submitted, the previous response is updated with the additional feedback.
 
@@ -248,9 +248,9 @@ return (
 }
 ```
 
-## 3. Connecting to the Formbricks API
+## 3. Connecting to the ActiveSurveys API
 
-The last step is to hook up your new frontend to the Formbricks API. To achieve that, we followed the “[Create Response](/api-reference/client-api--response/create-response)” and “[Update Response](/api-reference/client-api--response/update-response)” pages in our docs.
+The last step is to hook up your new frontend to the ActiveSurveys API. To achieve that, we followed the “[Create Response](/api-reference/client-api--response/create-response)” and “[Update Response](/api-reference/client-api--response/update-response)” pages in our docs.
 
 Here is the code for the `handleFeedbackSubmit` function with comments:
 

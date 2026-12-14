@@ -5,7 +5,7 @@ import { OAuthTokenReq } from "@boxyhq/saml-jackson";
 export const POST = async (req: Request) => {
   const jacksonInstance = await jackson();
   if (!jacksonInstance) {
-    return responses.forbiddenResponse("SAML SSO is not enabled in your Formbricks license");
+    return responses.forbiddenResponse("SAML SSO is not enabled in your ActiveSurveys license");
   }
   const { oauthController } = jacksonInstance;
 
