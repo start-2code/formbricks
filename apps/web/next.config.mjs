@@ -109,6 +109,9 @@ const nextConfig = {
     config.resolve.fallback = {
       http: false, // Prevents Next.js from trying to bundle 'http'
       https: false,
+      // branch.json is an optional, git-ignored file used only for local Tolgee work.
+      // Without this, builds where it is missing (e.g. Vercel) fail with "Module not found".
+      "../../../branch.json": false,
     };
     return config;
   },
