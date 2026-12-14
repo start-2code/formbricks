@@ -20,7 +20,10 @@ const nextConfig = {
   cacheMaxMemorySize: 0, // disable default in-memory caching
   output: "standalone",
   poweredByHeader: false,
-  productionBrowserSourceMaps: true,
+  // Browser source maps and linting during the build use a lot of memory and make
+  // Vercel builds run out of memory, so skip them there (lint still runs in CI).
+  productionBrowserSourceMaps: process.env.VERCEL !== "1",
+  eslint: { ignoreDuringBuilds: process.env.VERCEL === "1" },
   serverExternalPackages: ["@aws-sdk", "@opentelemetry/instrumentation", "pino", "pino-pretty"],
   outputFileTracingIncludes: {
     "/api/auth/**/*": ["../../node_modules/jose/**/*"],
