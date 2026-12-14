@@ -88,7 +88,7 @@ export async function PreviewEmailTemplate({
         <EmailTemplateWrapper styling={styling} surveyUrl={url}>
           <QuestionHeader headline={headline} subheader={subheader} className="mr-8" />
           <Section className="border-input-border-color rounded-custom mt-4 block h-20 w-full border border-solid bg-slate-50" />
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.Consent:
@@ -126,7 +126,7 @@ export async function PreviewEmailTemplate({
               {t("emails.accept")}
             </EmailButton>
           </Container>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.NPS:
@@ -174,7 +174,7 @@ export async function PreviewEmailTemplate({
                 </Row>
               </Section>
             </Container>
-            <EmailFooter />
+            
           </Section>
         </EmailTemplateWrapper>
       );
@@ -208,7 +208,7 @@ export async function PreviewEmailTemplate({
               {getLocalizedValue(firstQuestion.buttonLabel, defaultLanguageCode)}
             </EmailButton>
           </Container>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.Rating:
@@ -260,7 +260,7 @@ export async function PreviewEmailTemplate({
                 </Row>
               </Section>
             </Container>
-            <EmailFooter />
+            
           </Section>
         </EmailTemplateWrapper>
       );
@@ -277,7 +277,7 @@ export async function PreviewEmailTemplate({
               </Section>
             ))}
           </Container>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.Ranking:
@@ -293,7 +293,7 @@ export async function PreviewEmailTemplate({
               </Section>
             ))}
           </Container>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.MultipleChoiceSingle:
@@ -310,7 +310,7 @@ export async function PreviewEmailTemplate({
               </Link>
             ))}
           </Container>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.PictureSelection:
@@ -336,7 +336,7 @@ export async function PreviewEmailTemplate({
               )
             )}
           </Section>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.Cal:
@@ -352,7 +352,7 @@ export async function PreviewEmailTemplate({
               {t("emails.schedule_your_meeting")}
             </EmailButton>
           </Container>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.Date:
@@ -365,7 +365,7 @@ export async function PreviewEmailTemplate({
               {t("emails.select_a_date")}
             </Text>
           </Section>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.Matrix:
@@ -406,7 +406,7 @@ export async function PreviewEmailTemplate({
               })}
             </Section>
           </Container>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
     case TSurveyQuestionTypeEnum.Address:
@@ -421,7 +421,7 @@ export async function PreviewEmailTemplate({
               {label}
             </Section>
           ))}
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
 
@@ -435,7 +435,7 @@ export async function PreviewEmailTemplate({
               <Text className="text-slate-400">{t("emails.click_or_drag_to_upload_files")}</Text>
             </Container>
           </Section>
-          <EmailFooter />
+          
         </EmailTemplateWrapper>
       );
   }
@@ -491,12 +491,4 @@ function EmailTemplateWrapper({
   );
 }
 
-function EmailFooter(): React.JSX.Element {
-  return (
-    <Container className="m-auto mt-8 text-center">
-      <Link className="text-signature-color text-xs" href="https://formbricks.com/" target="_blank">
-        Powered by Formbricks
-      </Link>
-    </Container>
-  );
-}
+

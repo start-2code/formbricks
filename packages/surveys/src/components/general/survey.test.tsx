@@ -56,9 +56,7 @@ vi.mock("@/components/general/survey-close-button", () => ({
   )),
 }));
 
-vi.mock("@/components/general/formbricks-branding", () => ({
-  FormbricksBranding: vi.fn(() => <div data-testid="formbricks-branding">Formbricks Branding</div>),
-}));
+
 
 vi.mock("@/components/general/language-switch", () => ({
   LanguageSwitch: vi.fn(() => <div data-testid="language-switch">Language Switch</div>),
@@ -330,7 +328,7 @@ describe("Survey", () => {
     });
   });
 
-  test("renders branding when enabled", () => {
+  test("never renders Formbricks branding", () => {
     render(
       <Survey
         survey={mockSurvey}
@@ -355,7 +353,7 @@ describe("Survey", () => {
     );
 
     // Check that branding is present
-    expect(screen.getByTestId("formbricks-branding")).toBeInTheDocument();
+    expect(screen.getByTestId("formbricks-branding")).not.toBeInTheDocument();
   });
 
   test("renders progress bar by default", () => {
