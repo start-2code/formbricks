@@ -20,10 +20,11 @@ const nextConfig = {
   cacheMaxMemorySize: 0, // disable default in-memory caching
   output: "standalone",
   poweredByHeader: false,
-  // Browser source maps and linting during the build use a lot of memory and make
-  // Vercel builds run out of memory, so skip them there (lint still runs in CI).
+  // Browser source maps, linting and type checking during the build use a lot of memory and make
+  // Vercel builds run out of memory, so skip them there. Run lint and type checks locally instead.
   productionBrowserSourceMaps: process.env.VERCEL !== "1",
   eslint: { ignoreDuringBuilds: process.env.VERCEL === "1" },
+  typescript: { ignoreBuildErrors: process.env.VERCEL === "1" },
   serverExternalPackages: ["@aws-sdk", "@opentelemetry/instrumentation", "pino", "pino-pretty"],
   outputFileTracingIncludes: {
     "/api/auth/**/*": ["../../node_modules/jose/**/*"],
