@@ -59,7 +59,7 @@ module "observability_grafana_iam_policy" {
 
   name_prefix = "grafana-"
   path        = "/"
-  description = "Policy for Formbricks observability apps - Grafana"
+  description = "Policy for ActiveSurveys observability apps - Grafana"
 
   policy = jsonencode({
     Version = "2012-10-17"

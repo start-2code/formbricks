@@ -1,12 +1,12 @@
 ---
 title: "Cluster Setup"
-description: "How to set up Formbricks in a High-Availability Cluster"
+description: "How to set up ActiveSurveys in a High-Availability Cluster"
 icon: "circle-nodes"
 ---
 
 ## Overview
 
-Running Formbricks as a cluster of multiple instances offers several key advantages:
+Running ActiveSurveys as a cluster of multiple instances offers several key advantages:
 
 - **High Availability**: Ensure your surveys remain accessible even if some instances fail
 
@@ -18,7 +18,7 @@ Running Formbricks as a cluster of multiple instances offers several key advanta
 
 ## Requirements
 
-To run Formbricks in a cluster setup, you'll need:
+To run ActiveSurveys in a cluster setup, you'll need:
 
 - Enterprise Edition license key
 
@@ -30,7 +30,7 @@ To run Formbricks in a cluster setup, you'll need:
 
 ## Architecture
 
-The Formbricks cluster setup consists of multiple components working together to provide a scalable and highly available system. Here's a detailed overview of the architecture:
+The ActiveSurveys cluster setup consists of multiple components working together to provide a scalable and highly available system. Here's a detailed overview of the architecture:
 
 ```mermaid
 graph TD
@@ -38,10 +38,10 @@ graph TD
         LB[Load Balancer/Ingress]
     end
 
-    subgraph Formbricks Cluster
-        FB1[Formbricks Instance 1]
-        FB2[Formbricks Instance 2]
-        FB3[Formbricks Instance n]
+    subgraph ActiveSurveys Cluster
+        FB1[ActiveSurveys Instance 1]
+        FB2[ActiveSurveys Instance 2]
+        FB3[ActiveSurveys Instance n]
     end
 
     subgraph Data Storage
@@ -88,9 +88,9 @@ graph TD
 
 ### Component Description
 
-1. **Formbricks Cluster**
+1. **ActiveSurveys Cluster**
 
-   - Multiple Formbricks instances (1..n) running in parallel
+   - Multiple ActiveSurveys instances (1..n) running in parallel
    - Each instance is stateless and can handle any incoming request
    - Automatic failover if any instance becomes unavailable
 
@@ -114,7 +114,7 @@ graph TD
    - Provides reliable and scalable file storage
 
 5. **Load Balancer**
-   - Distributes incoming traffic across all Formbricks instances
+   - Distributes incoming traffic across all ActiveSurveys instances
    - Performs health checks and removes unhealthy instances
    - Ensures even load distribution and high availability
 
@@ -151,13 +151,13 @@ S3_FORCE_PATH_STYLE=0
 
 When using S3 in a cluster setup, ensure that:
 
-- All Formbricks instances have access to the same S3 bucket
+- All ActiveSurveys instances have access to the same S3 bucket
 - The bucket has appropriate CORS settings configured
 - IAM roles/users have sufficient permissions for read/write operations
 
 ## Disabling Docker Cron Jobs
 
-When running Formbricks in a cluster setup, you should disable the built-in cron jobs in the Docker image to prevent them from running on multiple instances simultaneously. Instead, you should set up cron jobs in your orchestration system (like Kubernetes) to run on a single instance or as separate jobs.
+When running ActiveSurveys in a cluster setup, you should disable the built-in cron jobs in the Docker image to prevent them from running on multiple instances simultaneously. Instead, you should set up cron jobs in your orchestration system (like Kubernetes) to run on a single instance or as separate jobs.
 
 To disable the Docker cron jobs, set the following environment variable:
 
@@ -166,17 +166,17 @@ To disable the Docker cron jobs, set the following environment variable:
 DOCKER_CRON_ENABLED=0
 ```
 
-This will prevent the cron jobs from starting in the Docker container while still allowing all other Formbricks functionality to work normally.
+This will prevent the cron jobs from starting in the Docker container while still allowing all other ActiveSurveys functionality to work normally.
 
 ## Kubernetes Setup
 
-Formbricks provides an official Helm chart for deploying the entire cluster stack on Kubernetes. The Helm chart is available in the [Formbricks GitHub repository](https://github.com/formbricks/formbricks/tree/main/helm-chart).
+ActiveSurveys provides an official Helm chart for deploying the entire cluster stack on Kubernetes. The Helm chart is available in the [ActiveSurveys GitHub repository](https://github.com/formbricks/formbricks/tree/main/helm-chart).
 
 ### Features of the Helm Chart
 
 The Helm chart provides a complete deployment solution that includes:
 
-- Formbricks application with configurable replicas
+- ActiveSurveys application with configurable replicas
 - PostgreSQL database (with optional HA configuration)
 - Redis cluster for caching
 - Optional Traefik ingress controller for routing and SSL termination
@@ -184,7 +184,7 @@ The Helm chart provides a complete deployment solution that includes:
 
 ### Installation Steps
 
-1. Add the Formbricks Helm repository:
+1. Add the ActiveSurveys Helm repository:
 
 ```sh
 helm repo add formbricks https://raw.githubusercontent.com/formbricks/formbricks/main/helm-chart
@@ -201,7 +201,7 @@ helm install formbricks formbricks/formbricks
 
 The Helm chart can be customized using a `values.yaml` file to configure:
 
-- Number of Formbricks replicas
+- Number of ActiveSurveys replicas
 - Resource limits and requests
 - Database configuration
 - Redis settings

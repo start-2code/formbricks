@@ -25,7 +25,7 @@ const setup = async (setupConfig: TConfigInput): Promise<void> => {
     const isDebug = getIsDebug();
     if (isDebug) {
       // eslint-disable-next-line no-console -- legacy init
-      console.warn("🧱 Formbricks - Warning: Using legacy init");
+      console.warn("🧱 ActiveSurveys - Warning: Using legacy init");
     }
     await queue.add(Setup.setup, CommandType.Setup, false, {
       ...setupConfig,

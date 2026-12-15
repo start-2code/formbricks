@@ -194,7 +194,8 @@
     },
     "db:migrate:deploy": {
       "cache": false,
-      "outputs": []
+      "outputs": [],
+      "passThroughEnv": ["DATABASE_URL", "MIGRATE_DATABASE_URL"]
     },
     "db:migrate:dev": {
       "cache": false,

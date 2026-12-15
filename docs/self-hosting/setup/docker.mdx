@@ -1,6 +1,6 @@
 ---
 title: "Docker Setup"
-description: "Set up Formbricks quickly using our ready-to-use Docker image."
+description: "Set up ActiveSurveys quickly using our ready-to-use Docker image."
 icon: "docker"
 ---
 
@@ -16,9 +16,9 @@ Make sure Docker and Docker Compose are installed on your system. These are usua
 
 ## Start
 
-1. **Create a New Directory for Formbricks**
+1. **Create a New Directory for ActiveSurveys**
 
-   Open a terminal and run the following commands to create and enter a new directory for Formbricks:
+   Open a terminal and run the following commands to create and enter a new directory for ActiveSurveys:
 
    ```bash
    mkdir formbricks-quickstart && cd formbricks-quickstart
@@ -26,7 +26,7 @@ Make sure Docker and Docker Compose are installed on your system. These are usua
 
 1. **Download the Docker-Compose File**
 
-   Get the docker-compose file from the Formbricks repository by running:
+   Get the docker-compose file from the ActiveSurveys repository by running:
 
    ```bash
    curl -o docker-compose.yml https://raw.githubusercontent.com/formbricks/formbricks/main/docker/docker-compose.yml
@@ -82,7 +82,7 @@ Make sure Docker and Docker Compose are installed on your system. These are usua
 
 1. **Start the Docker Setup**
 
-   Now, you're ready to run Formbricks with Docker. Use the command below to start Formbricks along with a PostgreSQL database using Docker Compose:
+   Now, you're ready to run ActiveSurveys with Docker. Use the command below to start ActiveSurveys along with a PostgreSQL database using Docker Compose:
 
    ```bash
    docker compose up -d
@@ -90,27 +90,27 @@ Make sure Docker and Docker Compose are installed on your system. These are usua
 
    The `-d` flag runs the containers in the background, so they keep running even after you close the terminal.
 
-1. **Open Formbricks in Your Browser**
+1. **Open ActiveSurveys in Your Browser**
 
-   Once the setup is running, open [**http://localhost:3000**](http://localhost:3000) in your browser to access Formbricks. The first time you visit, you'll see a setup wizard. Follow the steps to create your first user and start using Formbricks.
+   Once the setup is running, open [**http://localhost:3000**](http://localhost:3000) in your browser to access ActiveSurveys. The first time you visit, you'll see a setup wizard. Follow the steps to create your first user and start using ActiveSurveys.
 
 ## Update
 
-Please take a look at our [migration guide](/self-hosting/advanced/migration) for version specific steps to update Formbricks.
+Please take a look at our [migration guide](/self-hosting/advanced/migration) for version specific steps to update ActiveSurveys.
 
-1. Pull the latest Formbricks image
+1. Pull the latest ActiveSurveys image
 
    ```bash
    docker compose pull
    ```
 
-1. Stop the Formbricks stack
+1. Stop the ActiveSurveys stack
 
    ```bash
    docker compose down
    ```
 
-1. Re-start the Formbricks stack with the updated image
+1. Re-start the ActiveSurveys stack with the updated image
 
    ```bash
    docker compose up -d

@@ -149,7 +149,7 @@ describe("updateUser", () => {
 
   test("should return messages from updateAttributes if any", async () => {
     vi.mocked(prisma.contact.findFirst).mockResolvedValue(mockContactData as any);
-    const newAttributes = { company: "Formbricks" };
+    const newAttributes = { company: "ActiveSurveys" };
     const updateMessages = ["Attribute 'company' created."];
     vi.mocked(updateAttributes).mockResolvedValue({ success: true, messages: updateMessages });
 

@@ -33,8 +33,7 @@ describe("Logo", () => {
 
     expect(svg?.querySelectorAll("path").length).toBeGreaterThan(0);
     expect(svg?.querySelector("line")).toBeInTheDocument();
-    expect(svg?.querySelectorAll("mask").length).toBe(2);
-    expect(svg?.querySelectorAll("filter").length).toBe(3);
-    expect(svg?.querySelectorAll("linearGradient").length).toBe(6);
+    expect(svg?.querySelector("text")).toHaveTextContent("ActiveSurveys");
+    expect(svg?.querySelectorAll("linearGradient").length).toBe(1);
   });
 });

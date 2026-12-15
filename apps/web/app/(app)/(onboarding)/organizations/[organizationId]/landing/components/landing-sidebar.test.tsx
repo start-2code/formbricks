@@ -62,7 +62,7 @@ describe("LandingSidebar component", () => {
       />
     );
 
-    // Formbricks logo
+    // ActiveSurveys logo
     expect(screen.getByAltText("environments.formbricks_logo")).toBeInTheDocument();
     // Profile avatar
     expect(screen.getByTestId("avatar")).toHaveTextContent("u1");

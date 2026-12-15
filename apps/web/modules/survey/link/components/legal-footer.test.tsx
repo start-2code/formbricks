@@ -8,7 +8,7 @@ describe("LegalFooter", () => {
     cleanup();
   });
 
-  test("renders nothing when no links are provided and not on Formbricks cloud", () => {
+  test("renders nothing when no links are provided and not on ActiveSurveys cloud", () => {
     const { container } = render(<LegalFooter IS_FORMBRICKS_CLOUD={false} surveyUrl="https://example.com" />);
     expect(container.firstChild).toBeNull();
   });

@@ -1,6 +1,6 @@
 ---
 title: "One-Click Setup"
-description: "How to set up Formbricks instance with a one-click script"
+description: "How to set up ActiveSurveys instance with a one-click script"
 icon: "rocket"
 ---
 
@@ -8,10 +8,10 @@ icon: "rocket"
   This only works with an Ubuntu machine, so ensure the underlying OS is verified beforehand!
 </Note>
 
-If you’re looking to quickly set up a production instance of Formbricks on an Ubuntu server, this guide is for you. Using a convenient shell script, you can install everything—including Docker, Postgres DB, and an SSL certificate—in just a few steps. The script takes care of all the dependencies and configuration for your server, making the process smooth and simple.
+If you’re looking to quickly set up a production instance of ActiveSurveys on an Ubuntu server, this guide is for you. Using a convenient shell script, you can install everything—including Docker, Postgres DB, and an SSL certificate—in just a few steps. The script takes care of all the dependencies and configuration for your server, making the process smooth and simple.
 
 <Note>
-  This setup uses **Traefik** as a **reverse proxy**, essential for directing incoming traffic to the correct container and enabling secure internet access to Formbricks. Traefik is chosen for its simplicity and automatic SSL management via Let’s Encrypt.
+  This setup uses **Traefik** as a **reverse proxy**, essential for directing incoming traffic to the correct container and enabling secure internet access to ActiveSurveys. Traefik is chosen for its simplicity and automatic SSL management via Let’s Encrypt.
 </Note>
 
 For other operating systems or a more customized installation, please refer to the advanced installation guide with [Docker](/self-hosting/setup/docker).
@@ -53,7 +53,7 @@ File '/etc/apt/keyrings/docker.gpg' exists. Overwrite? (y/N)
 ```
 
 * **Domain Name**:
-  Enter the domain name where you’ll host Formbricks. The domain will be used to generate an SSL certificate. Do not include the protocol (http/https).
+  Enter the domain name where you’ll host ActiveSurveys. The domain will be used to generate an SSL certificate. Do not include the protocol (http/https).
 
 ```
 🚀 Executing default step of installing Formbricks
@@ -191,7 +191,7 @@ docs@formbricks.com
 🔗 Do you want to enforce HTTPS (HSTS)? [Y/n]
 ```
 
-* **Email Service Setup Prompt**: The script will ask if you want to set up the email service. Enter `Y` to proceed.(default is `N`). You can skip this step if you don't want to set up the email service. You will still be able to use Formbricks without setting up the email service.
+* **Email Service Setup Prompt**: The script will ask if you want to set up the email service. Enter `Y` to proceed.(default is `N`). You can skip this step if you don't want to set up the email service. You will still be able to use ActiveSurveys without setting up the email service.
 
 ```
 🚀 Executing default step of installing Formbricks
@@ -228,7 +228,7 @@ Y
 
 ```
 
-**That's it**! After running the command and providing the required information, visit the domain name you entered, and you should see the Formbricks home wizard!
+**That's it**! After running the command and providing the required information, visit the domain name you entered, and you should see the ActiveSurveys home wizard!
 
 ```
 🚀 Executing default step of installing Formbricks
@@ -284,43 +284,43 @@ Y
 
 ## Update
 
-To update Formbricks, simply run the following command:
+To update ActiveSurveys, simply run the following command:
 
 ```
 ./formbricks.sh update
 ```
 
-The script will automatically pull the latest version of Formbricks from GitHub Container Registry and restart the containers.
+The script will automatically pull the latest version of ActiveSurveys from GitHub Container Registry and restart the containers.
 
 ## Stop
 
-To stop Formbricks, simply run the following command:
+To stop ActiveSurveys, simply run the following command:
 
 ```
 ./formbricks.sh stop
 ```
 
-The script will automatically stop all the Formbricks related containers and brings the entire stack down.
+The script will automatically stop all the ActiveSurveys related containers and brings the entire stack down.
 
 ## Restart
 
-To restart Formbricks, simply run the following command:
+To restart ActiveSurveys, simply run the following command:
 
 ```
 ./formbricks.sh restart
 ```
 
-The script will automatically restart all the Formbricks related containers and brings the entire stack up with the previous configuration.
+The script will automatically restart all the ActiveSurveys related containers and brings the entire stack up with the previous configuration.
 
 ## Uninstall
 
-To uninstall Formbricks, simply run the following command, but keep in mind that this will delete all your data!
+To uninstall ActiveSurveys, simply run the following command, but keep in mind that this will delete all your data!
 
 ```
 ./formbricks.sh uninstall
 ```
 
-The script will automatically stop all the Formbricks related containers, remove the Formbricks directory, and delete the Docker network.
+The script will automatically stop all the ActiveSurveys related containers, remove the ActiveSurveys directory, and delete the Docker network.
 
 ## Debug
 
@@ -340,7 +340,7 @@ If you encounter any issues, consider the following steps:
 
 * **Check Docker Instances**: Run `docker ps` to check the status of the Docker instances.
 
-* **Check Formbricks Logs**: Run `cd formbricks && docker compose logs` to check the logs of the Formbricks stack.
+* **Check ActiveSurveys Logs**: Run `cd formbricks && docker compose logs` to check the logs of the ActiveSurveys stack.
 
 If you have any questions or require help, feel free to reach out to us on [**GitHub Discussions**](https://github.com/formbricks/formbricks/discussions). 😃[
 ](https://formbricks.com/docs/developer-docs/rest-api)

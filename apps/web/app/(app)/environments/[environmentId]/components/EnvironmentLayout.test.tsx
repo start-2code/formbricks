@@ -267,7 +267,7 @@ describe("EnvironmentLayout", () => {
     expect(screen.getByTestId("dev-banner")).toBeInTheDocument();
   });
 
-  test("renders LimitsReachedBanner in Formbricks Cloud", async () => {
+  test("renders LimitsReachedBanner in ActiveSurveys Cloud", async () => {
     mockIsFormbricksCloud = true;
     vi.resetModules();
     await vi.doMock("@/modules/ee/license-check/lib/license", () => ({

@@ -1,6 +1,6 @@
 "use client";
 
-import FBLogo from "@/images/formbricks-wordmark.svg";
+import FBLogo from "@/images/activesurveys-wordmark.svg";
 import { cn } from "@/lib/cn";
 import { capitalizeFirstLetter } from "@/lib/utils/strings";
 import { useSignOut } from "@/modules/auth/hooks/use-sign-out";

@@ -3,14 +3,14 @@ x-environment: &environment
   environment:
     ######################################################## REQUIRED ########################################################
 
-    # The url of your Formbricks instance used in the admin panel
+    # The url of your ActiveSurveys instance used in the admin panel
     # Set this to your public-facing URL, e.g., https://example.com
     WEBAPP_URL:
 
     # Required for next-auth. Should be the same as WEBAPP_URL
     NEXTAUTH_URL:
 
-    # PostgreSQL DB for Formbricks to connect to
+    # PostgreSQL DB for ActiveSurveys to connect to
     DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/formbricks?schema=public"
 
     # NextJS Auth
@@ -169,7 +169,7 @@ x-environment: &environment
 
     ########################################## OPTIONAL (SERVER CONFIGURATION) ###########################################
 
-    # Set the below to 1 to disable Rate Limiting across Formbricks
+    # Set the below to 1 to disable Rate Limiting across ActiveSurveys
     # RATE_LIMITING_DISABLED: 1
 
     # Set the below to send OpenTelemetry data for tracing

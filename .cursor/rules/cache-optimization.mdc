@@ -3,11 +3,11 @@ description: Caching rules for performance improvements
 globs: 
 alwaysApply: false
 ---
-# Cache Optimization Patterns for Formbricks
+# Cache Optimization Patterns for ActiveSurveys
 
 ## Cache Strategy Overview
 
-Formbricks uses a **hybrid caching approach** optimized for enterprise scale:
+ActiveSurveys uses a **hybrid caching approach** optimized for enterprise scale:
 
 - **Redis** for persistent cross-request caching  
 - **React `cache()`** for request-level deduplication

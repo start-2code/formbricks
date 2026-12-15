@@ -6,7 +6,7 @@ icon: "shield"
 
 ## Overview
 
-Spam protection feature protects your Formbricks instance from spam and automated abuse by verifying that survey responses are submitted by real users. This guide explains how to enable and configure spam protection in your Formbricks instance using Google reCAPTCHA v3.
+Spam protection feature protects your ActiveSurveys instance from spam and automated abuse by verifying that survey responses are submitted by real users. This guide explains how to enable and configure spam protection in your ActiveSurveys instance using Google reCAPTCHA v3.
 
 <Note>
   Spam protection is a paid feature. It is only available for users on paid plans or if you have [Enterprise
@@ -24,7 +24,7 @@ To use spam protection, you need to generate a Site Key and Secret Key:
 
 1. Go to the [Google reCAPTCHA admin console](https://www.google.com/recaptcha/admin/create).
 2. Register a new site:
-   - **Label:** Any name (e.g., "Formbricks Self-Hosted")
+   - **Label:** Any name (e.g., "ActiveSurveys Self-Hosted")
    - **reCAPTCHA type:** Select **reCAPTCHA v3**
    - **Domains:** Add your domain (e.g., `yourdomain.com`). For local development, add `localhost`.
    - Accept the terms and submit.
@@ -45,7 +45,7 @@ Restart your application after setting these variables.
 
 ## Firewall & Network Requirements
 
-If your self-hosted Formbricks instance is behind a firewall or proxy, ensure it can reach the Google reCAPTCHA verification endpoint:
+If your self-hosted ActiveSurveys instance is behind a firewall or proxy, ensure it can reach the Google reCAPTCHA verification endpoint:
 
 - `https://www.google.com/recaptcha/api/siteverify`
 
@@ -53,7 +53,7 @@ Allow outbound HTTPS (TCP port 443) traffic to this domain.
 
 ## Steps to Enable Spam Protection
 
-You can enable Google reCAPTCHA v3 spam protection for your survey directly from the Formbricks Survey Editor. This helps prevent automated and spammy responses.
+You can enable Google reCAPTCHA v3 spam protection for your survey directly from the ActiveSurveys Survey Editor. This helps prevent automated and spammy responses.
 
 <Steps>
   <Step title="Open the Survey Editor">

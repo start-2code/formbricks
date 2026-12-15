@@ -144,7 +144,7 @@ vi.mock("@tolgee/react", async () => {
       if (key === "environments.integrations.notion.select_a_database") return "Select a database";
       if (key === "common.select_survey") return "Select survey";
       if (key === "environments.integrations.notion.map_formbricks_fields_to_notion_property")
-        return "Map Formbricks fields to Notion property";
+        return "Map ActiveSurveys fields to Notion property";
       if (key === "environments.integrations.notion.select_a_survey_question")
         return "Select a survey question";
       if (key === "environments.integrations.notion.select_a_field_to_map") return "Select a field to map";
@@ -369,7 +369,7 @@ describe("AddIntegrationModal (Notion)", () => {
       screen.getByRole("button", { name: "environments.integrations.notion.link_database" })
     ).toBeInTheDocument();
     expect(screen.queryByText("Delete")).not.toBeInTheDocument();
-    expect(screen.queryByText("Map Formbricks fields to Notion property")).not.toBeInTheDocument();
+    expect(screen.queryByText("Map ActiveSurveys fields to Notion property")).not.toBeInTheDocument();
   });
 
   test("renders correctly when open (update mode)", async () => {
@@ -388,7 +388,7 @@ describe("AddIntegrationModal (Notion)", () => {
     expect(screen.getByTestId("dialog")).toBeInTheDocument();
     expect(screen.getByTestId("dropdown-select-a-database")).toHaveValue(databases[0].id);
     expect(screen.getByTestId("dropdown-select-survey")).toHaveValue(surveys[0].id);
-    expect(screen.getByText("Map Formbricks fields to Notion property")).toBeInTheDocument();
+    expect(screen.getByText("Map ActiveSurveys fields to Notion property")).toBeInTheDocument();
 
     // Check if mapping rows are rendered
     await waitFor(() => {
@@ -437,7 +437,7 @@ describe("AddIntegrationModal (Notion)", () => {
     await userEvent.selectOptions(dbDropdown, databases[0].id);
     await userEvent.selectOptions(surveyDropdown, surveys[0].id);
 
-    expect(screen.getByText("Map Formbricks fields to Notion property")).toBeInTheDocument();
+    expect(screen.getByText("Map ActiveSurveys fields to Notion property")).toBeInTheDocument();
     expect(screen.getByTestId("dropdown-select-a-survey-question")).toBeInTheDocument();
     expect(screen.getByTestId("dropdown-select-a-field-to-map")).toBeInTheDocument();
   });

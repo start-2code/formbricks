@@ -249,7 +249,7 @@ describe("segmentFilterToPrismaQuery", () => {
             type: "attribute" as const,
             contactAttributeKey: "company",
           },
-          value: "Formbricks",
+          value: "ActiveSurveys",
           qualifier: {
             operator: "equals",
           },
@@ -343,7 +343,7 @@ describe("segmentFilterToPrismaQuery", () => {
                 attributes: {
                   some: {
                     attributeKey: { key: "company" },
-                    value: { equals: "Formbricks", mode: "insensitive" },
+                    value: { equals: "ActiveSurveys", mode: "insensitive" },
                   },
                 },
               },
@@ -403,7 +403,7 @@ describe("segmentFilterToPrismaQuery", () => {
             type: "attribute" as const,
             contactAttributeKey: "company",
           },
-          value: "Formbricks",
+          value: "ActiveSurveys",
           qualifier: {
             operator: "equals",
           },
@@ -458,7 +458,7 @@ describe("segmentFilterToPrismaQuery", () => {
                     attributeKey: {
                       key: "company",
                     },
-                    value: { equals: "Formbricks", mode: "insensitive" },
+                    value: { equals: "ActiveSurveys", mode: "insensitive" },
                   },
                 },
               },

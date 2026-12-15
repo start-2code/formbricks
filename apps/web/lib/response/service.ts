@@ -348,7 +348,7 @@ export const getResponseDownloadUrl = async (
       "Timestamp",
       "Finished",
       "Survey ID",
-      "Formbricks ID (internal)",
+      "ActiveSurveys ID (internal)",
       "User ID",
       "Notes",
       "Tags",

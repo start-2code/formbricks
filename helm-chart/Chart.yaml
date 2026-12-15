@@ -1,6 +1,6 @@
 apiVersion: v2
 name: formbricks
-description: A Helm chart for Formbricks with PostgreSQL, Redis
+description: A Helm chart for ActiveSurveys with PostgreSQL, Redis
 
 type: application
 
@@ -14,7 +14,7 @@ keywords:
 
 home: https://formbricks.com/docs/self-hosting/setup/kubernetes
 maintainers:
-  - name: Formbricks
+  - name: ActiveSurveys
     email: info@formbricks.com
 
 dependencies:

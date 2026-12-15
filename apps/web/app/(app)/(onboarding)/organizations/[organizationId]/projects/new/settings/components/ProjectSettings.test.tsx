@@ -67,7 +67,7 @@ describe("ProjectSettings component", () => {
   } as any;
 
   const fillAndSubmit = async () => {
-    const nameInput = screen.getByPlaceholderText("e.g. Formbricks");
+    const nameInput = screen.getByPlaceholderText("e.g. ActiveSurveys");
     await userEvent.clear(nameInput);
     await userEvent.type(nameInput, "TestProject");
     const nextButton = screen.getByRole("button", { name: "common.next" });

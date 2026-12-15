@@ -141,8 +141,8 @@ describe("RootLayout", () => {
   test("exports correct metadata", () => {
     expect(metadata).toEqual({
       title: {
-        template: "%s | Formbricks",
-        default: "Formbricks",
+        template: "%s | ActiveSurveys",
+        default: "ActiveSurveys",
       },
       description: "Open-Source Survey Suite",
     });

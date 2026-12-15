@@ -350,8 +350,6 @@ export const getDefaultEndingCard = (languages: TSurveyLanguage[], t: TFnType): 
     type: "endScreen",
     headline: createI18nString(t("templates.default_ending_card_headline"), languageCodes),
     subheader: createI18nString(t("templates.default_ending_card_subheader"), languageCodes),
-    buttonLabel: createI18nString(t("templates.default_ending_card_button_label"), languageCodes),
-    buttonLink: "https://formbricks.com",
   };
 };
 

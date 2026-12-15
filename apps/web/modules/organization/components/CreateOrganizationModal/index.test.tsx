@@ -81,7 +81,7 @@ describe("CreateOrganizationModal", () => {
     const submitBtn = screen.getByText("environments.settings.general.create_new_organization", {
       selector: "button[type='submit']",
     });
-    await userEvent.type(input, "Formbricks Org");
+    await userEvent.type(input, "ActiveSurveys Org");
     expect(submitBtn).not.toBeDisabled();
   });
 
@@ -90,13 +90,13 @@ describe("CreateOrganizationModal", () => {
     vi.mocked(createOrganizationAction).mockResolvedValue({ data: { id: "org-1" } } as any);
     render(<CreateOrganizationModal open={true} setOpen={setOpen} />);
     const input = screen.getByPlaceholderText("environments.settings.general.organization_name_placeholder");
-    await userEvent.type(input, "Formbricks Org");
+    await userEvent.type(input, "ActiveSurveys Org");
     const submitBtn = screen.getByText("environments.settings.general.create_new_organization", {
       selector: "button[type='submit']",
     });
     await userEvent.click(submitBtn);
     await waitFor(() => {
-      expect(createOrganizationAction).toHaveBeenCalledWith({ organizationName: "Formbricks Org" });
+      expect(createOrganizationAction).toHaveBeenCalledWith({ organizationName: "ActiveSurveys Org" });
       expect(setOpen).toHaveBeenCalledWith(false);
       expect(mockPush).toHaveBeenCalledWith("/organizations/org-1");
     });

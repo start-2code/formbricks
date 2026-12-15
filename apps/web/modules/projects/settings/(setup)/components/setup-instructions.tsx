@@ -127,11 +127,11 @@ if (typeof window !== "undefined") {
               {t("environments.project.app-connection.insert_this_code_into_the")} <code>{`<head>`}</code>{" "}
               {t("environments.project.app-connection.tag_of_your_app")}
             </p>
-            <CodeBlock language="js">{`<!-- START Formbricks Surveys -->
+            <CodeBlock language="js">{`<!-- START ActiveSurveys -->
 <script type="text/javascript">
-!function(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,t.src="${publicDomain}/js/formbricks.umd.cjs",t.onload=function(){window.formbricks?window.formbricks.setup({environmentId:"${environmentId}",appUrl:"${window.location.protocol}//${window.location.host}"}):console.error("Formbricks library failed to load properly. The formbricks object is not available.");};var e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(t,e)}();
+!function(){var t=document.createElement("script");t.type="text/javascript",t.async=!0,t.src="${publicDomain}/js/formbricks.umd.cjs",t.onload=function(){window.formbricks?window.formbricks.setup({environmentId:"${environmentId}",appUrl:"${window.location.protocol}//${window.location.host}"}):console.error("ActiveSurveys library failed to load properly. The formbricks object is not available.");};var e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(t,e)}();
 </script>
-<!-- END Formbricks Surveys -->`}</CodeBlock>
+<!-- END ActiveSurveys -->`}</CodeBlock>
             <h4>Step 2: Debug mode</h4>
             <p>
               {t("environments.project.app-connection.switch_on_the_debug_mode_by_appending")}{" "}

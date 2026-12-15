@@ -5,9 +5,9 @@ ubuntu_version=$(lsb_release -a 2>/dev/null | grep -v "No LSB modules are availa
 
 install_formbricks() {
   # Friendly welcome
-  echo "🧱 Welcome to the Formbricks Setup Script"
+  echo "🧱 Welcome to the ActiveSurveys Setup Script"
   echo ""
-  echo "🛸 Fasten your seatbelts! We're setting up your Formbricks environment on your $ubuntu_version server."
+  echo "🛸 Fasten your seatbelts! We're setting up your ActiveSurveys environment on your $ubuntu_version server."
   echo ""
 
   # Remove any old Docker installations, without stopping the script if they're not found
@@ -56,10 +56,10 @@ install_formbricks() {
   sudo groupadd docker >/dev/null 2>&1 || true
   sudo usermod -aG docker $USER >/dev/null 2>&1
 
-  echo "🎉 Hooray! Docker is all set and ready to go. You're now ready to run your Formbricks instance!"
+  echo "🎉 Hooray! Docker is all set and ready to go. You're now ready to run your ActiveSurveys instance!"
 
   mkdir -p formbricks && cd formbricks
-  echo "📁 Created Formbricks Quickstart directory at ./formbricks."
+  echo "📁 Created ActiveSurveys Quickstart directory at ./formbricks."
 
   # Ask the user for their domain name
   echo "🔗 Please enter your domain name for the SSL certificate (🚨 do NOT enter the protocol (http/https/etc)):"
@@ -109,7 +109,7 @@ install_formbricks() {
 
   # Ask for HSTS configuration for HTTPS redirection if custom certificate is used
   if [[ $https_setup == "n" ]]; then
-    echo "You have chosen not to set up HTTPS certificate for your domain. Please make sure to set up HTTPS on your own. You can refer to the Formbricks documentation(https://formbricks.com/docs/self-hosting/custom-ssl) for more information."
+    echo "You have chosen not to set up HTTPS certificate for your domain. Please make sure to set up HTTPS on your own. You can refer to the ActiveSurveys documentation(https://formbricks.com/docs/self-hosting/custom-ssl) for more information."
 
     echo "🔗 Do you want to enforce HTTPS (HSTS)? [Y/n]"
     read hsts_enabled
@@ -255,7 +255,7 @@ EOT
     smtp_secure_enabled=0
   fi
 
-  echo "📥 Downloading docker-compose.yml from Formbricks GitHub repository..."
+  echo "📥 Downloading docker-compose.yml from ActiveSurveys GitHub repository..."
   curl -o docker-compose.yml https://raw.githubusercontent.com/formbricks/formbricks/main/docker/docker-compose.yml
 
   echo "🚙 Updating docker-compose.yml with your custom inputs..."
@@ -294,7 +294,7 @@ EOT
         print "      - \"traefik.http.routers.formbricks.entrypoints=websecure\"  # Use the websecure entrypoint (port 443 with TLS)"
         print "      - \"traefik.http.routers.formbricks.tls=true\"  # Enable TLS"
         print "      - \"traefik.http.routers.formbricks.tls.certresolver=default\"  # Specify the certResolver"
-        print "      - \"traefik.http.services.formbricks.loadbalancer.server.port=3000\"  # Forward traffic to Formbricks on port 3000"
+        print "      - \"traefik.http.services.formbricks.loadbalancer.server.port=3000\"  # Forward traffic to ActiveSurveys on port 3000"
         if (hsts_enabled == "y") {
             print "      - \"traefik.http.middlewares.hstsHeader.headers.stsSeconds=31536000\"  # Set HSTS (HTTP Strict Transport Security) max-age to 1 year (31536000 seconds)"
             print "      - \"traefik.http.middlewares.hstsHeader.headers.forceSTSHeader=true\"  # Ensure the HSTS header is always included in responses"
@@ -338,53 +338,53 @@ echo "🔗 To edit more variables and deeper config, go to the formbricks/docker
 
 echo "🚨 Make sure you have set up the DNS records as well as inbound rules for the domain name and IP address of this instance."
 echo ""
-echo "🎉 All done! Please setup your Formbricks instance by visiting your domain at https://$domain_name. You can check the status of Formbricks & Traefik with 'cd formbricks && sudo docker compose ps.'"
+echo "🎉 All done! Please setup your ActiveSurveys instance by visiting your domain at https://$domain_name. You can check the status of ActiveSurveys & Traefik with 'cd formbricks && sudo docker compose ps.'"
 
 END
 
 }
 
 uninstall_formbricks() {
-  echo "🗑️ Preparing to Uninstalling Formbricks..."
-  read -p "Are you sure you want to uninstall Formbricks? This will delete all the data associated with it! (yes/no): " uninstall_confirmation
+  echo "🗑️ Preparing to Uninstalling ActiveSurveys..."
+  read -p "Are you sure you want to uninstall ActiveSurveys? This will delete all the data associated with it! (yes/no): " uninstall_confirmation
   uninstall_confirmation=$(echo "$uninstall_confirmation" | tr '[:upper:]' '[:lower:]')
   if [[ $uninstall_confirmation == "yes" ]]; then
     cd formbricks
     sudo docker compose down
     cd ..
     sudo rm -rf formbricks
-    echo "🛑 Formbricks uninstalled successfully!"
+    echo "🛑 ActiveSurveys uninstalled successfully!"
   else
-    echo "❌ Uninstalling Formbricks has been cancelled."
+    echo "❌ Uninstalling ActiveSurveys has been cancelled."
   fi
 }
 
 stop_formbricks() {
-  echo "🛑 Stopping Formbricks..."
+  echo "🛑 Stopping ActiveSurveys..."
   cd formbricks
   sudo docker compose down
-  echo "🎉 Formbricks instance stopped successfully!"
+  echo "🎉 ActiveSurveys instance stopped successfully!"
 }
 
 update_formbricks() {
-  echo "🔄 Updating Formbricks..."
+  echo "🔄 Updating ActiveSurveys..."
   cd formbricks
   sudo docker compose pull
   sudo docker compose down
   sudo docker compose up -d
-  echo "🎉 Formbricks updated successfully!"
-  echo "🎉 Check the status of Formbricks & Traefik with 'cd formbricks && sudo docker compose logs.'"
+  echo "🎉 ActiveSurveys updated successfully!"
+  echo "🎉 Check the status of ActiveSurveys & Traefik with 'cd formbricks && sudo docker compose logs.'"
 }
 
 restart_formbricks() {
-  echo "🔄 Restarting Formbricks..."
+  echo "🔄 Restarting ActiveSurveys..."
   cd formbricks
   sudo docker compose restart
-  echo "🎉 Formbricks restarted successfully!"
+  echo "🎉 ActiveSurveys restarted successfully!"
 }
 
 get_logs() {
-  echo "📃 Getting Formbricks logs..."
+  echo "📃 Getting ActiveSurveys logs..."
   cd formbricks
   sudo docker compose logs
 }
@@ -409,7 +409,7 @@ uninstall)
   uninstall_formbricks
   ;;
 *)
-  echo "🚀 Executing default step of installing Formbricks"
+  echo "🚀 Executing default step of installing ActiveSurveys"
   install_formbricks
   ;;
 esac

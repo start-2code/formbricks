@@ -45,7 +45,7 @@ describe("RedirectUrlForm", () => {
     expect((urlInput as HTMLInputElement).value).toBe("https://example.com");
   });
 
-  test("should render the label input field with the placeholder 'Formbricks App' and the value derived from `endingCard.label`", () => {
+  test("should render the label input field with the placeholder 'ActiveSurveys App' and the value derived from `endingCard.label`", () => {
     const mockLocalSurvey = {
       id: "survey1",
       name: "Test Survey",
@@ -75,7 +75,7 @@ describe("RedirectUrlForm", () => {
       />
     );
 
-    const labelInput = screen.getByPlaceholderText("Formbricks App");
+    const labelInput = screen.getByPlaceholderText("ActiveSurveys App");
     expect(labelInput).toBeInTheDocument();
     expect((labelInput as HTMLInputElement).value).toBe("Example Label");
   });

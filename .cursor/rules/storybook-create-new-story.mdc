@@ -4,9 +4,9 @@ globs:
 alwaysApply: false
 ---
 
-# Formbricks Storybook Stories
+# ActiveSurveys Storybook Stories
 
-## When generating Storybook stories for Formbricks components:
+## When generating Storybook stories for ActiveSurveys components:
 
 ### 1. **File Structure**
 - Create `stories.tsx` (not `.stories.tsx`) in component directory

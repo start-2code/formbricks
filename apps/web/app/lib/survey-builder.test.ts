@@ -548,8 +548,8 @@ describe("Helper Functions", () => {
     expect(card.type).toBe("endScreen");
     expect(card.headline).toEqual({ default: "templates.default_ending_card_headline" });
     expect(card.subheader).toEqual({ default: "templates.default_ending_card_subheader" });
-    expect(card.buttonLabel).toEqual({ default: "templates.default_ending_card_button_label" });
-    expect(card.buttonLink).toBe("https://formbricks.com");
+    expect(card.buttonLabel).toBeUndefined();
+    expect(card.buttonLink).toBeUndefined();
   });
 
   test("getDefaultSurveyPreset returns expected default survey preset", () => {

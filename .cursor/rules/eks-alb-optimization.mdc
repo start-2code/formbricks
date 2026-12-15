@@ -7,7 +7,7 @@ alwaysApply: false
 
 ## Infrastructure Overview
 
-This project uses AWS EKS with Application Load Balancer (ALB) for the Formbricks application. The infrastructure has been optimized to minimize ELB 502/504 errors through careful configuration of connection handling, health checks, and pod lifecycle management.
+This project uses AWS EKS with Application Load Balancer (ALB) for the ActiveSurveys application. The infrastructure has been optimized to minimize ELB 502/504 errors through careful configuration of connection handling, health checks, and pod lifecycle management.
 
 ## Key Infrastructure Files
 
