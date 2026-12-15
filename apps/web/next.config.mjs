@@ -29,7 +29,10 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/api/auth/**/*": ["../../node_modules/jose/**/*"],
   },
-  experimental: {},
+  experimental: {
+    // Lower webpack's peak memory on Vercel, where the build was running out of memory.
+    webpackMemoryOptimizations: process.env.VERCEL === "1",
+  },
   transpilePackages: ["@formbricks/database"],
   images: {
     remotePatterns: [
@@ -458,8 +461,9 @@ const sentryOptions = {
   },
 };
 
+// Sentry's build plugin (source map upload) is skipped on Vercel to save build memory.
 const exportConfig =
-  (process.env.SENTRY_DSN && process.env.NODE_ENV === "production")
+  (process.env.SENTRY_DSN && process.env.NODE_ENV === "production" && process.env.VERCEL !== "1")
     ? withSentryConfig(nextConfig, sentryOptions) :
     nextConfig;
 
