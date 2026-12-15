@@ -1,4 +1,4 @@
-import Logo from "@/images/powered-by-formbricks.svg";
+import Logo from "@/images/activesurveys-wordmark.svg";
 import { cn } from "@/lib/cn";
 import { LoadingSpinner } from "@/modules/ui/components/loading-spinner";
 import Image from "next/image";
